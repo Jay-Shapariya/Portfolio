@@ -41,6 +41,18 @@ const EatBinarySignageProject = () => {
 
 const ProjectCard = ({ project }) => {
     const { trackEvent } = useAnalytics();
+    const links = [
+        {
+            label: "Play Store",
+            url: "https://play.google.com/store/apps/details?id=com.eatbinary.signage",
+            isPlayStore: true,
+        },
+        {
+            label: "EatBinary Platform",
+            url: "https://eatbinary.com/",
+            isPlayStore: false,
+        },
+    ];
 
     return (
         <motion.div
@@ -80,26 +92,43 @@ const ProjectCard = ({ project }) => {
                 </div>
 
                 <div className="flex gap-2">
-                    <a
-                        href="https://eatbinary.com/"
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => trackEvent("project_link_click", {
-                            project: project.title,
-                            link_label: "EatBinary",
-                            url: "https://eatbinary.com/",
-                        })}
-                        className="flex-1 relative overflow-hidden px-3 py-2.5 rounded-xl text-sm font-bold transition-all border backdrop-blur-sm text-text-primary text-center"
-                        style={{
-                            background: "linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.1))",
-                            borderColor: "rgba(59, 130, 246, 0.3)",
-                        }}
-                        whileHover={{ scale: 1.05, boxShadow: "0 8px 24px rgba(59, 130, 246, 0.3)" }}
-                        whileTap={{ scale: 0.95 }}
-                        transition={springConfigs.bouncy}
-                    >
-                        EatBinary Platform
-                    </a>
+                    {links.map((link) => (
+                        <motion.a
+                            key={link.label}
+                            href={link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={() => trackEvent("project_link_click", {
+                                project: project.title,
+                                link_label: link.label,
+                                url: link.url,
+                            })}
+                            className="flex-1 relative overflow-hidden px-3 py-2.5 rounded-xl text-sm font-bold transition-all border backdrop-blur-sm text-text-primary text-center"
+                            style={{
+                                background: link.isPlayStore
+                                    ? "linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(16, 185, 129, 0.1))"
+                                    : "linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.1))",
+                                borderColor: link.isPlayStore ? "rgba(52, 211, 153, 0.3)" : "rgba(59, 130, 246, 0.3)",
+                            }}
+                            whileHover={{
+                                scale: 1.05,
+                                boxShadow: link.isPlayStore
+                                    ? "0 8px 24px rgba(52, 211, 153, 0.3)"
+                                    : "0 8px 24px rgba(59, 130, 246, 0.3)",
+                            }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={springConfigs.bouncy}
+                        >
+                            <span className="flex items-center justify-center gap-2">
+                                {link.isPlayStore && (
+                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M3.6 2.2a1.8 1.8 0 0 0-.6 1.3v17a1.8 1.8 0 0 0 .6 1.3L13.1 12 3.6 2.2Zm10.5 8.7 2.8-2.9L6.5 1.8l7.6 9.1Zm0 2.2-7.6 9.1 10.4-6.2-2.8-2.9Zm1.5-1.1 2.8 1.6a1.7 1.7 0 0 0 0-3.1l-2.8 1.5Z" />
+                                    </svg>
+                                )}
+                                {link.label}
+                            </span>
+                        </motion.a>
+                    ))}
                 </div>
             </div>
         </motion.div>
