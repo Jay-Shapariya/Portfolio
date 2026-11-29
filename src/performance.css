@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Layout and rendering refinements: avoid oversized section gaps and defer offscreen paint. */
+#home {
+  min-height: 0 !important;
+  padding-top: 9rem !important;
+  padding-bottom: 3rem !important;
+  scroll-margin-top: 7rem;
+}
+#about, #experience, #education, #project, #contact {
+  scroll-margin-top: 7rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+#about { padding-block: clamp(2.5rem, 5vw, 5rem) !important; }
+#experience, #education { padding-block: clamp(2.5rem, 5vw, 5rem) !important; }
+#experience > .container, #education > .container { margin-block: 0 !important; }
+#project { padding-block: clamp(3rem, 6vw, 6rem) !important; }
+#project .grid { gap: clamp(1.6rem, 2.5vw, 3rem) !important; }
+#contact { padding-block: clamp(3rem, 6vw, 6rem) !important; }
+#contact #container { padding-inline: clamp(1.6rem, 4vw, 4rem) !important; }
+
+/* Backdrop filters and SVG noise are expensive, especially on mobile GPUs. */
+.glass-dark, .glass-pearl {
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+}
+.navBar { backdrop-filter: blur(12px) saturate(150%) !important; -webkit-backdrop-filter: blur(12px) saturate(150%) !important; }
+html::before { opacity: .015; }
+
+img { max-width: 100%; }
+@media (max-width: 767px) {
+  #home { padding-top: 7rem !important; padding-bottom: 2rem !important; }
+  #about, #experience, #education, #project, #contact { contain-intrinsic-size: auto 700px; }
+  .glass-dark, .glass-pearl { backdrop-filter: blur(10px) saturate(140%) !important; -webkit-backdrop-filter: blur(10px) saturate(140%) !important; }
+  html::before { display: none; }
+}
