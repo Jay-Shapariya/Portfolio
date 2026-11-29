@@ -1,0 +1,76 @@
+/* Mobile-first responsive polish and stable section anchors. */
+html { scroll-padding-top: 7rem; }
+#home, #about, #experience, #education, #project, #contact { scroll-margin-top: 7rem; }
+.site-navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.6rem;
+  padding: .8rem clamp(1.2rem, 4vw, 3.2rem);
+}
+.site-brand { color: var(--text-primary); font-size: 1.8rem; line-height: 1.2; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.desktop-navigation { display: none; }
+.mobile-nav-toggle, .mobile-nav-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  flex: 0 0 auto;
+  color: var(--text-primary);
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(15,23,42,.08);
+  cursor: pointer;
+}
+.mobile-nav-backdrop { position: fixed; inset: 0; z-index: 1100; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(15,23,42,.36); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.mobile-nav-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 1101;
+  display: flex;
+  flex-direction: column;
+  width: min(86vw, 34rem);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: max(1.6rem, env(safe-area-inset-top)) 2rem max(2rem, env(safe-area-inset-bottom));
+  background: rgba(248,250,252,.96);
+  border-left: 1px solid rgba(255,255,255,.8);
+  box-shadow: -16px 0 48px rgba(15,23,42,.16);
+  overscroll-behavior: contain;
+}
+.mobile-nav-heading { display: flex; align-items: center; justify-content: space-between; min-height: 4.8rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(15,23,42,.08); }
+.mobile-nav-links { display: flex; flex-direction: column; gap: .6rem; margin: 2.4rem 0 0; padding: 0; list-style: none; }
+.mobile-nav-link { display: block; padding: 1.3rem 1.5rem; border-radius: 1.2rem; color: var(--text-primary); font-size: 1.8rem; line-height: 1.3; font-weight: 600; text-decoration: none; transition: background-color .18s ease, color .18s ease; }
+.mobile-nav-link:hover, .mobile-nav-link.is-active { color: var(--ios-blue); background: rgba(0,122,255,.08); }
+
+@media (min-width: 768px) {
+  .site-navbar { min-height: 6.4rem; }
+  .site-brand { font-size: 2rem; }
+  .desktop-navigation { display: block; }
+  .desktop-nav-list { display: flex; align-items: center; gap: .2rem; margin: 0; padding: .5rem; list-style: none; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(255,255,255,.5); box-shadow: 0 8px 28px rgba(15,23,42,.08); }
+  .desktop-nav-item { position: relative; }
+  .desktop-nav-link { position: relative; z-index: 1; display: block; padding: .8rem 1.5rem; border-radius: 999px; color: var(--text-secondary); font-size: 1.3rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .desktop-nav-link.is-active { color: var(--text-primary); }
+  .desktop-active-pill { position: absolute; inset: 0; z-index: -1; border: 1px solid rgba(255,255,255,.85); border-radius: inherit; background: rgba(255,255,255,.85); box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+  .mobile-nav-toggle, .mobile-nav-backdrop, .mobile-nav-drawer { display: none; }
+}
+
+@media (max-width: 767px) {
+  #home { min-height: auto !important; padding-top: 7rem !important; padding-bottom: 2.5rem !important; }
+  #about, #experience, #education, #project, #contact { padding-block: clamp(2.8rem, 8vw, 4.5rem) !important; }
+  #experience > .container, #education > .container { margin-block: 0 !important; }
+  #project .grid { grid-template-columns: minmax(0, 1fr) !important; gap: 1.8rem !important; }
+  #project .grid > * { min-width: 0; }
+  #project img, #project .grid img { height: auto; }
+  #contact { padding-inline: 1.2rem !important; }
+  #contact #container { padding-inline: 0 !important; }
+  #contact .glass-pearl { padding: clamp(1.8rem, 5vw, 2.8rem) !important; }
+  .glass-dark, .glass-pearl { backdrop-filter: blur(12px) saturate(145%); -webkit-backdrop-filter: blur(12px) saturate(145%); }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-nav-link { transition: none; } }
