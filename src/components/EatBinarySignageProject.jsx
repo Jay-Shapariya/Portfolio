@@ -47,11 +47,6 @@ const ProjectCard = ({ project }) => {
             url: "https://play.google.com/store/apps/details?id=com.eatbinary.signage",
             isPlayStore: true,
         },
-        {
-            label: "EatBinary Platform",
-            url: "https://eatbinary.com/",
-            isPlayStore: false,
-        },
     ];
 
     return (
