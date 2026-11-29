@@ -22,17 +22,32 @@ const Navbar = () => {
       .filter(Boolean);
     if (!("IntersectionObserver" in window)) return undefined;
 
+    // Observe a narrow activation band beneath the fixed header. Choosing the
+    // section nearest its top avoids large sections (like Education) winning
+    // the intersection-ratio comparison while Projects is at the header.
+    const updateActiveSection = () => {
+      const activationLine = 88;
+      let current = sections[0]?.id ?? "home";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) current = section.id;
+        else break;
+      }
+      setActiveSection(current);
+    };
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
-      },
-      { rootMargin: "-15% 0px -70% 0px", threshold: [0, 0.1, 0.25, 0.5] }
+      updateActiveSection,
+      { rootMargin: "-88px 0px -65% 0px", threshold: 0 }
     );
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    updateActiveSection();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
