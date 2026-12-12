@@ -6,6 +6,16 @@ import useAnalytics from "../hooks/useAnalytics";
 const Project = () => {
     const projects = [
         {
+            title: "EatBinary Hub",
+            description: "EatBinary Hub is a restaurant operations app for businesses using the EatBinary platform. Link a tablet or phone to your restaurant with a QR code, then manage live online orders, kitchen workflows, menu availability, thermal printing, restaurant settings, and sales reports. Real-time alerts, flexible order controls, and a tablet-first interface help owners, managers, and staff keep service running smoothly.",
+            image: "/image/EatBinary Hub.png",
+            techStack: ["Flutter", "Riverpod", "Printing", "TabLess", "RestAPIs"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.eatbinary.hub" }
+            ],
+            glowColor: "rgba(34, 197, 94, 0.3)",
+        },
+        {
             title: "360 Smart Business Card",
             description: "360 Smart Business Card is a digital networking app that replaces traditional business cards with a fast, contactless solution using QR codes and NFC technology. It allows users to create and share fully customizable digital profiles—including social links, websites, and portfolios—in under two minutes, without requiring recipients to install the app. Designed for real-world networking scenarios, the app supports seamless sharing, contact management with notes, and scalable features for both individuals and businesses, delivering a modern and efficient professional networking experience.",
             image: "/image/smartcard.png",
