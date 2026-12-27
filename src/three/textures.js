@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { getExperience } from "../utils/experience.js";
 
 const DISPLAY_FONT =
   '"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
@@ -185,7 +186,7 @@ function drawProfile(ctx, w, h, portraitImg) {
   ctx.fill();
   ctx.fillStyle = "#2436E8";
   ctx.font = `700 22px ${MONO_FONT}`;
-  ctx.fillText("3+ YRS", 282, 488);
+  ctx.fillText(`${getExperience().label} YRS`, 282, 488);
 
   roundRect(ctx, 408, 456, 164, 48, 16);
   ctx.fillStyle = "#080D24";
@@ -415,16 +416,24 @@ export function createContactScreenTexture(draft = {}, avatarImg = null) {
       ctx.fillText("Your draft appears here…", 322, 507);
     }
 
-    // Success notification banner
+    // Success notification banner drops down from top bezel on submit success
     if (state.status === "success") {
-      roundRect(ctx, 30, 236, w - 60, 134, 28);
+      const drop = Math.max(0, Math.min(1, state.dropProgress ?? 1));
+      const eased = 1 - Math.pow(1 - drop, 3);
+      const ny = -160 + eased * 396;
+      ctx.save();
+      ctx.shadowColor = "rgba(12, 16, 48, 0.35)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      roundRect(ctx, 30, ny, w - 60, 134, 28);
       ctx.fillStyle = "#3DDC84";
       ctx.fill();
+      ctx.restore();
       ctx.fillStyle = "#080D24";
       ctx.font = `700 28px ${DISPLAY_FONT}`;
-      ctx.fillText("✓ Message delivered", 64, 296);
+      ctx.fillText("✓ Message delivered", 64, ny + 60);
       ctx.font = `500 24px ${BODY_FONT}`;
-      ctx.fillText("Jay will get back to you soon.", 64, 336);
+      ctx.fillText("Jay will get back to you soon.", 64, ny + 100);
     }
 
     // Bottom composer preview bar

@@ -84,6 +84,7 @@ export default function StoreLinks({
   tone = "dark",
   prefix,
   compact = false,
+  showLabels = false,
   className = "",
 }) {
   const isLight = tone === "light";
@@ -98,7 +99,7 @@ export default function StoreLinks({
 
   const textButtonSecondary = isLight
     ? "bg-white/10 text-white border-white/35 hover:bg-white/20"
-    : "bg-transparent text-[#080D24] border-[#080D24]/30 hover:bg-[#080D24]/8";
+    : "bg-transparent text-[#0C1030] border-[#0C1030]/30 hover:bg-[#0C1030]/[0.08]";
 
   const groupClass = prefix
     ? `inline-flex items-center gap-2 rounded-[16px] border px-2.5 py-1.5 ${
@@ -118,8 +119,14 @@ export default function StoreLinks({
 
       <div className="flex flex-wrap items-center gap-2">
         {links.map((link, index) => {
-          const iconOnly = isIconOnlyKind(link.kind) || compact;
-          const accessibleLabel = `${projectTitle} — ${link.label}`;
+          const iconOnly = !showLabels && (isIconOnlyKind(link.kind) || compact);
+          const displayLabel =
+            link.kind === "play"
+              ? "Google Play"
+              : link.kind === "app"
+                ? "App Store"
+                : link.label;
+          const accessibleLabel = `${projectTitle} — ${displayLabel}`;
 
           return (
             <a
@@ -132,7 +139,7 @@ export default function StoreLinks({
               onClick={() =>
                 trackEvent("project_link_click", {
                   project: projectTitle,
-                  link_label: link.label,
+                  link_label: displayLabel,
                   url: link.url,
                 })
               }
@@ -142,7 +149,11 @@ export default function StoreLinks({
                       compact ? "h-10 w-10 rounded-[11px]" : "h-12 w-12 rounded-[14px]"
                     } items-center justify-center border no-underline ${logoButtonClass}`
                   : `pressable inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border px-4 py-2 text-sm font-semibold no-underline ${
-                      index === 0 ? textButtonPrimary : textButtonSecondary
+                      showLabels && (link.kind === "play" || link.kind === "app")
+                        ? logoButtonClass
+                        : index === 0
+                          ? textButtonPrimary
+                          : textButtonSecondary
                     }`
               }
             >
@@ -150,7 +161,7 @@ export default function StoreLinks({
               {iconOnly ? (
                 <span className="sr-only">{accessibleLabel}</span>
               ) : (
-                <span>{link.label}</span>
+                <span>{displayLabel}</span>
               )}
             </a>
           );

@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer
       data-nav-tone="light"
-      className="relative z-10 border-t border-white/10 bg-[#050816] pb-[calc(76px+env(safe-area-inset-bottom))] pt-6 text-white md:pb-6"
+      className="relative z-10 border-t border-white/10 bg-[#0C1030] pb-[calc(76px+env(safe-area-inset-bottom))] pt-6 text-white md:pb-6"
     >
       <div className="studio-container">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

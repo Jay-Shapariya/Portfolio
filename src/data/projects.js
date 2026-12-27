@@ -27,14 +27,18 @@ export const apps = [
         url: "https://apps.apple.com/in/app/eatbinary-go/id6827100554",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/eatbinary-go/01.webp",
+      "/screens/eatbinary-go/02.webp",
+      "/screens/eatbinary-go/03.webp",
+    ],
   },
   {
     id: "eatbinary-hub",
     slug: "eatbinary-hub",
     title: "EatBinary Hub",
     shortTitle: "Hub",
-    deviceType: "tablet",
+    deviceType: "tabletPortrait",
     banner: "/image/eatbinary-hub.webp",
     bannerWidth: 1280,
     bannerHeight: 720,
@@ -49,7 +53,11 @@ export const apps = [
         url: "https://play.google.com/store/apps/details?id=com.eatbinary.hub",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/eatbinary-hub/01.webp",
+      "/screens/eatbinary-hub/02.webp",
+      "/screens/eatbinary-hub/03.webp",
+    ],
   },
   {
     id: "eatbinary-signage",
@@ -71,7 +79,11 @@ export const apps = [
         url: "https://play.google.com/store/apps/details?id=com.eatbinary.signage",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/eatbinary-signage/01.webp",
+      "/screens/eatbinary-signage/02.webp",
+      "/screens/eatbinary-signage/03.webp",
+    ],
   },
   {
     id: "suraksha-setu",
@@ -97,7 +109,11 @@ export const apps = [
         url: "https://apps.apple.com/in/app/suraksha-setu/id6757309764",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/suraksha-setu/01.webp",
+      "/screens/suraksha-setu/02.webp",
+      "/screens/suraksha-setu/03.webp",
+    ],
   },
   {
     id: "smart-card",
@@ -130,7 +146,9 @@ export const apps = [
         url: "https://apps.apple.com/us/app/smart-business-card-admin-app/id6761824551",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/smart-card/01.webp",
+    ],
   },
   {
     id: "unapp",
@@ -182,7 +200,11 @@ export const apps = [
         url: "https://apps.apple.com/us/app/opsbinary/id6815221724",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/opsbinary/01.webp",
+      "/screens/opsbinary/02.webp",
+      "/screens/opsbinary/03.webp",
+    ],
   },
   {
     id: "eat-at-home",
@@ -209,7 +231,10 @@ export const apps = [
         url: "https://apps.apple.com/in/app/eat-at-home-daily-delights/id6523418467",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/eat-at-home/01.webp",
+      "/screens/eat-at-home/02.webp",
+    ],
   },
   {
     id: "eat-at-home-host",
@@ -236,7 +261,11 @@ export const apps = [
         url: "https://apps.apple.com/in/app/eat-at-home-host/id6535681828",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/eat-at-home-host/01.webp",
+      "/screens/eat-at-home-host/02.webp",
+      "/screens/eat-at-home-host/03.webp",
+    ],
   },
   {
     id: "hudlr",
@@ -257,7 +286,7 @@ export const apps = [
         url: "https://play.google.com/store/apps/details?id=com.hudlrio",
       },
     ],
-    screens: [],
+    screens: ["/screens/hudlr/01.webp"],
   },
   {
     id: "wetrain-ae",
@@ -283,7 +312,11 @@ export const apps = [
         url: "https://apps.apple.com/pk/app/wetrain-ae/id6467429964",
       },
     ],
-    screens: [],
+    screens: [
+      "/screens/wetrain-ae/01.webp",
+      "/screens/wetrain-ae/02.webp",
+      "/screens/wetrain-ae/03.webp",
+    ],
   },
   {
     id: "hrms",
@@ -309,7 +342,7 @@ export const apps = [
         url: "https://apps.apple.com/in/app/hrms-lb/id6759902063",
       },
     ],
-    screens: [],
+    screens: ["/screens/hrms/01.webp"],
   },
   {
     id: "sampark-setu",
@@ -328,6 +361,27 @@ export const apps = [
         label: "Play Store",
         kind: "play",
         url: "https://play.google.com/store/apps/details?id=com.vikastrust.samparksetu",
+      },
+    ],
+    screens: ["/screens/sampark-setu/01.webp"],
+  },
+  {
+    id: "infix",
+    slug: "infix",
+    title: "Infix - LMS App",
+    deviceType: "phone",
+    banner: "/image/infix.webp",
+    bannerWidth: 1280,
+    bannerHeight: 714,
+    accent: "#0369A1",
+    description:
+      "Infix is an innovative school management system designed to streamline educational operations, enhance communication between stakeholders, and provide a seamless experience for students, teachers, parents, and administrators. Built with Flutter for the front end and Firebase for the backend, Infix offers a user-friendly interface and secure authentication managed via Firebase. The project consists of four modules: Student, Teacher, Parent, and Admin, each tailored to meet the specific needs of its users. Key features include attendance tracking, assignment management, real-time notifications, and performance analytics, all aimed at fostering an efficient and collaborative learning environment.",
+    techStack: ["Flutter", "Firebase"],
+    links: [
+      {
+        label: "Live Demo",
+        kind: "demo",
+        url: "https://drive.google.com/file/d/1I2UroLQ36dF2nqGd-iOtcCzzxKd_fGAK/view?usp=sharing",
       },
     ],
     screens: [],
@@ -413,16 +467,16 @@ export const showcaseSlots = [
     iconLabel: "360",
   },
   {
-    id: "unapp",
-    title: "UnApp",
-    backdrop: "#D4F224",
+    id: "wetrain-ae",
+    title: "WeTrain AE",
+    backdrop: "#A7C2B1",
     textTone: "dark",
     textColor: "#0C1030",
-    oneLine: "An Android app that can pick up calls for you.",
-    specialMoment: "incoming-call",
-    appIds: ["unapp"],
-    techStack: appsById["unapp"].techStack,
-    iconLabel: "UA",
+    oneLine: "Book certified trainers and shop fitness gear in one app.",
+    specialMoment: null,
+    appIds: ["wetrain-ae"],
+    techStack: appsById["wetrain-ae"].techStack,
+    iconLabel: "WT",
   },
   {
     id: "opsbinary",
@@ -454,15 +508,9 @@ export const showcaseSlots = [
   },
 ];
 
-export const allAppsIds = [
-  "hudlr",
-  "wetrain-ae",
-  "hrms",
-  "sampark-setu",
-  "healthoholic",
-];
+export const allAppsIds = apps.map((app) => app.id);
 
-export const otherApps = allAppsIds.map((id) => appsById[id]);
+export const otherApps = apps;
 
 export const filterOptions = ["All", "Flutter", "React Native", "Kotlin"];
 
@@ -488,6 +536,7 @@ export function getStoreCounts() {
 }
 
 export function getAppMonogram(title) {
+  if (title === "Eat at Home Host") return "HO";
   const words = title
     .replace(/[^a-zA-Z0-9\s]/g, "")
     .split(/\s+/)

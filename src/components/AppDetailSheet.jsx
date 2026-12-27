@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LuX } from "react-icons/lu";
 import StoreLinks from "./StoreLinks";
-import SpecialMoments from "./SpecialMoments";
 import {
   pauseSmoothScroll,
   resumeSmoothScroll,
@@ -12,7 +11,6 @@ export default function AppDetailSheet({
   app,
   subtitle,
   extraApps,
-  specialMoment,
   layoutId,
   onClose,
 }) {
@@ -99,12 +97,6 @@ export default function AppDetailSheet({
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-6"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
-              {specialMoment && (
-                <div className="mb-6 lg:hidden">
-                  <SpecialMoments moment={specialMoment} textTone="dark" />
-                </div>
-              )}
-
               {extraApps && extraApps.length > 0 ? (
                 <div className="space-y-8">
                   {extraApps.map((sub) => (
