@@ -1,0 +1,66 @@
+export const releases = [
+  {
+    version: "v4.0",
+    role: "Mobile App Developer",
+    company: "Log Binary",
+    dates: "June 2026 – present",
+    location: "Ahmedabad, Gujarat",
+    changes: [
+      "Gained expertise in android & iOS development for React Native & Flutter, expanding cross-platform development skills.",
+    ],
+    skills: ["Flutter", "React Native", "Kotlin", "iOS"],
+  },
+  {
+    version: "v3.0",
+    role: "Flutter App Developer",
+    company: "Strats360 Technolabs LLP",
+    dates: "March 2025 – June 2026",
+    location: "Ahmedabad, Gujarat",
+    changes: [
+      "Developed a comprehensive food delivery application with both user and kitchen-side functionality.",
+      "Enhanced existing Kotlin-based native Android projects with new features and optimizations.",
+      "Gained expertise in iOS development for Flutter, expanding cross-platform development skills.",
+    ],
+    skills: ["Flutter", "Kotlin", "iOS"],
+  },
+  {
+    version: "v2.0",
+    role: "Flutter App Developer",
+    company: "Un-App Intelligence Private Limited",
+    dates: "April 2024 – March 2025",
+    location: "Remote",
+    changes: [
+      "Developed Un-App, an innovative Android application with automatic call pickup functionality using telecom services.",
+      "Gained extensive expertise in Android native development and telecom services integration.",
+      "Implemented TensorFlow Lite models for intelligent call handling and machine learning features.",
+    ],
+    skills: ["Flutter", "Android", "Telecom Services", "TensorFlow Lite", "Java"],
+  },
+  {
+    version: "v1.0",
+    role: "Intern Flutter Developer",
+    company: "Plumscope LLP",
+    dates: "December 2023 – April 2024",
+    location: "Remote",
+    changes: [
+      "Developed Infix, a comprehensive school management system using Flutter and Firebase.",
+      "Created beautiful and intuitive user interfaces with a focus on user experience.",
+      "Integrated Firebase services for real-time data management and cloud functionality.",
+      "Mastered GetX state management framework for efficient app architecture.",
+    ],
+    skills: ["Flutter", "Firebase", "GetX"],
+  },
+  {
+    version: "Before v1.0",
+    role: "B.Tech in Computer Science and Engineering",
+    company: "Ahmedabad University",
+    dates: "2020 – 2024",
+    location: "Ahmedabad, Gujarat",
+    changes: [
+      "Specialized in mobile application development and software engineering",
+      "Gained comprehensive knowledge in data structures, algorithms, and system design",
+      "Completed multiple industry-relevant projects and internships",
+    ],
+    skills: ["Computer Science", "Mobile Development", "Software Engineering"],
+  },
+];
