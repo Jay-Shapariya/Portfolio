@@ -1,42 +1,55 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        'space-black': '#0B0D12',
-        'deep-graphite': '#12151C',
-        'ios-blue': '#007AFF',
-        glass: {
-          100: 'rgba(255, 255, 255, 0.06)',
-          200: 'rgba(255, 255, 255, 0.08)',
-          300: 'rgba(255, 255, 255, 0.12)',
-          400: 'rgba(255, 255, 255, 0.18)',
-        },
+        studio: "var(--studio)",
+        ink: "var(--ink)",
+        porcelain: "var(--porcelain)",
+        success: "var(--success)",
+        bounds: "var(--bounds)",
+        // Temporary aliases kept until Phase 2 replaces legacy components.
+        "ios-blue": "#2436E8",
         text: {
-          primary: '#111827',
-          secondary: '#4B5563',
-          muted: '#6B7280',
-        }
-      },
-      animation: {
-        'liquid-float': 'float 6s ease-in-out infinite',
-        'glass-shimmer': 'shimmer 2s linear infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
+          primary: "#0C1030",
+          secondary: "#3A4060",
+          muted: "#5A6080",
         },
-        shimmer: {
-          '0%': { backgroundPosition: '-1000px 0' },
-          '100%': { backgroundPosition: '1000px 0' },
-        }
-      }
+      },
+      fontFamily: {
+        display: [
+          '"Bricolage Grotesque Variable"',
+          '"Bricolage Grotesque"',
+          "system-ui",
+          "sans-serif",
+        ],
+        sans: [
+          '"Instrument Sans Variable"',
+          '"Instrument Sans"',
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+        mono: [
+          '"JetBrains Mono Variable"',
+          '"JetBrains Mono"',
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+      },
+      borderRadius: {
+        btn: "14px",
+        sheet: "28px",
+      },
+      maxWidth: {
+        grid: "1240px",
+      },
+      transitionTimingFunction: {
+        studio: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
     },
   },
   plugins: [],
-}
+};
