@@ -5,8 +5,6 @@ import About from "./components/About";
 import WorkExperience from "./components/WorkExperience";
 import Education from "./components/Education";
 import Project from "./components/Project";
-import OpsBinaryProject from "./components/OpsBinaryProject";
-import EatBinarySignageProject from "./components/EatBinarySignageProject";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import useAnalytics from "./hooks/useAnalytics";
@@ -21,8 +19,6 @@ const App = () => {
       <WorkExperience />
       <Education />
       <Project />
-      <OpsBinaryProject />
-      <EatBinarySignageProject />
       <Contact />
       <Footer />
       <Navbar />

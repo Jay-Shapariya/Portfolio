@@ -16,6 +16,70 @@ const Project = () => {
             glowColor: "rgba(34, 197, 94, 0.3)",
         },
         {
+            title: "EatBinary Signage",
+            description: "EatBinary Signage turns an Android TV into a restaurant display for menus, promotions, and announcements. Pair screens instantly using a QR code, then schedule image, video, and text-slide playlists by time of day. Content is stored on the TV for offline playback, while automatic startup, recovery, and syncing keep displays running with minimal staff attention. Supports portrait or landscape installation and is part of the EatBinary restaurant platform.",
+            image: "/image/EatBinary Signage.png",
+            techStack: ["Flutter", "TV", "Riverpod"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.eatbinary.signage" }
+            ],
+            glowColor: "rgba(249, 115, 22, 0.3)",
+        },
+        {
+            title: "EatBinary Go",
+            description: "EatBinary Go is a restaurant management app that streamlines front-of-house service. Staff can manage tables, customize and search menu items (including voice search), send Kitchen Order Tickets directly to the kitchen, and track running orders, KOT history, bills, payments, and order history. QR-based pairing connects the app to the EatBinary POS over the local network, keeping restaurant data synchronized for faster service and smoother coordination.",
+            image: "/image/EatBinary Go.png",
+            techStack: ["Flutter", "Riverpod", "Local Network", "POS Integration"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.eatbinary.go" },
+                { label: "App Store", url: "https://apps.apple.com/in/app/eatbinary-go/id6827100554" }
+            ],
+            glowColor: "rgba(249, 115, 22, 0.3)",
+        },
+        {
+            title: "OpsBinary",
+            description: "An all-in-one business management platform designed to streamline operations by bringing sales, customer relationships, inventory, invoicing, procurement, and project management into a centralized workspace. It offers real-time dashboards, lead management, client and vendor tracking, automated invoicing, inventory monitoring, purchase approvals, and project management tools. Additional capabilities include QR code integration, intelligent notifications, and an AI-powered assistant for document summarization and business insights. With role-based access control, activity tracking, and an intuitive interface, the platform helps businesses reduce manual work, improve operational visibility, enhance collaboration, and manage daily workflows more efficiently.",
+            image: "/image/OpsBinary.png",
+            techStack: ["Flutter", "RazorPay", "AI ChatBot", "Riverpod", "RestAPI"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.ops.binary" },
+                { label: "App Store", url: "https://apps.apple.com/us/app/opsbinary/id6815221724" }
+            ],
+            glowColor: "rgba(59, 130, 246, 0.3)",
+        },
+        {
+            title: "HRMS",
+            description: "A smart, centralized Human Resource Management System that simplifies employee management and everyday HR operations. Employees can access attendance, working hours, leave applications and balances, salary details, and downloadable payslips, while HR teams can manage profiles, announcements, milestones, interview schedules, and notifications. By improving communication and transparency, HRMS streamlines administration and gives teams convenient access to essential workplace information.",
+            image: "/image/HRMS.png",
+            techStack: ["React Native", "JavaScript", "Android", "iOS"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.hrmslb" },
+                { label: "App Store", url: "https://apps.apple.com/in/app/hrms-lb/id6759902063" }
+            ],
+            glowColor: "rgba(14, 165, 233, 0.3)",
+        },
+        {
+            title: "Suraksha Setu",
+            description: "Suraksha Setu is a community-driven safety application that connects people in emergency situations with nearby individuals willing to help. Users can switch between Victim Mode to request assistance and Savior Mode to help others. With one-tap SOS alerts, nearby volunteer notifications, real-time location sharing, and navigation support, the platform enables faster and more coordinated responses. It also provides private in-app chat, allowing victims and saviors to communicate without sharing personal contact information. By building a connected network of community support, Suraksha Setu makes local assistance more accessible while complementing, not replacing, official emergency services.",
+            image: "/image/Suraksha Setu.png",
+            techStack: ["Flutter", "Bloc", "RestAPI"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.suraksha.newsetu" },
+                { label: "App Store", url: "https://apps.apple.com/in/app/suraksha-setu/id6757309764" }
+            ],
+            glowColor: "rgba(239, 68, 68, 0.3)",
+        },
+        {
+            title: "Sampark Setu",
+            description: "Sampark Setu is a digital community platform for the Vataliya Prajapati community, managed by Shri Vataliya Prajapati Gyanti Vikas Trust. It brings members and families together through a verified member directory, family profiles, announcements, events, death notices, condolence updates, and committee information. Restricted to approved members, it offers a centralized, user-friendly space to share important updates, stay connected, and strengthen community relationships.",
+            image: "/image/Sampark Setu.png",
+            techStack: ["React Native", "JavaScript", "Firebase", "Android"],
+            links: [
+                { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.vikastrust.samparksetu" }
+            ],
+            glowColor: "rgba(168, 85, 247, 0.3)",
+        },
+        {
             title: "360 Smart Business Card",
             description: "360 Smart Business Card is a digital networking app that replaces traditional business cards with a fast, contactless solution using QR codes and NFC technology. It allows users to create and share fully customizable digital profiles—including social links, websites, and portfolios—in under two minutes, without requiring recipients to install the app. Designed for real-world networking scenarios, the app supports seamless sharing, contact management with notes, and scalable features for both individuals and businesses, delivering a modern and efficient professional networking experience.",
             image: "/image/smartcard.png",
@@ -128,10 +192,10 @@ const Project = () => {
                     </h4>
                 </motion.div>
 
-                {/* Grid Layout - 2 Columns */}
+                {/* Grid Layout - 3 Columns */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
                     {projects.map((project, index) => (
-                        <ProjectCard key={index} project={project} index={index} />
+                        <ProjectCard key={project.title} project={project} index={index} />
                     ))}
                 </div>
             </div>
@@ -148,7 +212,7 @@ const ProjectCard = ({ project, index }) => {
             initial={{ opacity: 0, y: 40, scale: 0.95 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ ...springConfigs.gentle, delay: index * 0.05 }}
+            transition={{ ...springConfigs.gentle, delay: (index % 3) * 0.05 }}
         >
             {/* Liquid Glass Background */}
             <div className="absolute inset-0 glass-dark"></div>

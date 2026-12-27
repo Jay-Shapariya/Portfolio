@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics, logEvent } from "firebase/analytics";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -12,14 +11,28 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
-// Initialize Firebase safely
+// Initialize Firebase safely; dynamically load analytics so ad blockers
+// blocking firebase_analytics.js in dev cannot crash the entire app.
 let app = null;
 let analytics = null;
+let firebaseLogEvent = null;
+let analyticsReady = Promise.resolve(null);
 
 if (firebaseConfig.apiKey) {
   try {
     app = initializeApp(firebaseConfig);
-    analytics = typeof window !== 'undefined' ? getAnalytics(app) : null;
+    if (typeof window !== 'undefined') {
+      analyticsReady = import("firebase/analytics")
+        .then(({ getAnalytics, logEvent: sdkLogEvent }) => {
+          analytics = getAnalytics(app);
+          firebaseLogEvent = sdkLogEvent;
+          return { analytics, logEvent: sdkLogEvent };
+        })
+        .catch((error) => {
+          console.warn("Firebase Analytics unavailable (possibly blocked by browser extension):", error);
+          return null;
+        });
+    }
   } catch (error) {
     console.error("Firebase initialization failed:", error);
   }
@@ -27,4 +40,11 @@ if (firebaseConfig.apiKey) {
   console.warn("Firebase API Key missing. Analytics will be disabled. Check your environment variables.");
 }
 
-export { app, analytics, logEvent };
+const logEvent = (analyticsInstance, eventName, eventParams) => {
+  const target = analyticsInstance || analytics;
+  if (target && firebaseLogEvent) {
+    firebaseLogEvent(target, eventName, eventParams);
+  }
+};
+
+export { app, analytics, analyticsReady, logEvent };

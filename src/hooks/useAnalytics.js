@@ -1,18 +1,22 @@
 import { useEffect, useRef } from 'react';
-import { analytics, logEvent } from '../utils/firebase';
+import { analytics, analyticsReady, logEvent } from '../utils/firebase';
 
 const useAnalytics = () => {
   const sessionStartTime = useRef(Date.now());
 
   useEffect(() => {
-    // Initial page view event
-    if (analytics) {
-      logEvent(analytics, 'page_view', {
-        page_title: document.title,
-        page_location: window.location.href,
-        page_path: window.location.pathname,
-      });
-    }
+    let active = true;
+
+    // Initial page view event (fires once analytics finishes loading)
+    analyticsReady.then((ready) => {
+      if (active && ready) {
+        logEvent(ready.analytics, 'page_view', {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+        });
+      }
+    });
 
     // Heartbeat to keep session alive or track more granularly if needed
     const heartbeatInterval = setInterval(() => {
@@ -36,6 +40,7 @@ const useAnalytics = () => {
     window.addEventListener('beforeunload', handleUnload);
 
     return () => {
+      active = false;
       clearInterval(heartbeatInterval);
       window.removeEventListener('beforeunload', handleUnload);
       handleUnload();
