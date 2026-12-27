@@ -20,6 +20,7 @@ const BANNER_MAP = [
   { src: "wetrain.png", out: "wetrain-ae.webp" },
   { src: "HRMS.png", out: "hrms.webp" },
   { src: "Sampark Setu.png", out: "sampark-setu.webp" },
+  { src: "infix.png", out: "infix.webp" },
   { src: "healthapp.png", out: "healthoholic-app.webp" },
   { src: "healthfigma.png", out: "healthoholic-figma.webp" },
 ];

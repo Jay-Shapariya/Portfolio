@@ -20,6 +20,7 @@ export function useDeviceTier() {
       return {
         webglSupported: false,
         tier: "none",
+        slabCount: 0,
         dpr: [1, 1],
         allowShadows: false,
       };
@@ -33,6 +34,7 @@ export function useDeviceTier() {
       return {
         webglSupported: true,
         tier: "low",
+        slabCount: 2,
         dpr: [1, 1.25],
         allowShadows: false,
       };
@@ -42,6 +44,7 @@ export function useDeviceTier() {
       return {
         webglSupported: true,
         tier: "mid",
+        slabCount: 3,
         dpr: [1, 1.5],
         allowShadows: true,
       };
@@ -50,6 +53,7 @@ export function useDeviceTier() {
     return {
       webglSupported: true,
       tier: "high",
+      slabCount: 5,
       dpr: [1, 1.75],
       allowShadows: true,
     };

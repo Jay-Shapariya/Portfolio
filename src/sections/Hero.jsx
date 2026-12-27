@@ -1,163 +1,111 @@
 import { useEffect, useRef } from "react";
-import { LuArrowDown, LuCalendar, LuFileText, LuSparkles } from "react-icons/lu";
+import { LuArrowDown, LuCalendar, LuFileText, LuLayers } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { heroLayers, profile } from "../data/profile";
 import { trackEvent } from "../hooks/useAnalytics";
 import { sceneState } from "../store/scene";
 
-function LayerFace({ layerId }) {
-  switch (layerId) {
-    case "background":
+function highlightFlutterLine(code) {
+  const parts = code.split(/('[^']*'|\b(?:Scaffold|AppBar|ProfileCard|ListView|FAB|FloatingActionButton|Text|Tile)\b|\b(?:backgroundColor|body|title|name|exp|city|children|onPressed|extended|map)\b)/g);
+  return parts.map((part, i) => {
+    if (!part) return null;
+    if (part.startsWith("'")) {
       return (
-        <div className="flex h-full w-full flex-col justify-end rounded-[24px] bg-[#1422B8] p-3 text-white/70">
-          <div className="mx-auto h-1 w-16 rounded-full bg-white/40" />
-        </div>
+        <span key={i} className="text-[#3DDC84]">
+          {part}
+        </span>
       );
-    case "appbar":
+    }
+    if (
+      /^(Scaffold|AppBar|ProfileCard|ListView|FAB|FloatingActionButton|Text|Tile)$/.test(
+        part
+      )
+    ) {
       return (
-        <div className="flex h-full w-full items-start rounded-[24px] border border-white/25 bg-white/10 p-3">
-          <div className="flex w-full items-center justify-between rounded-[14px] bg-[#080D24]/90 px-3 py-2 text-xs font-semibold text-white">
-            <span>{profile.name}</span>
-            <span className="h-2 w-2 rounded-full bg-[#3DDC84]" />
-          </div>
-        </div>
+        <span key={i} className="text-[#7DD3FC]">
+          {part}
+        </span>
       );
-    case "profile":
+    }
+    if (
+      /^(backgroundColor|body|title|name|exp|city|children|onPressed|extended|map)$/.test(
+        part
+      )
+    ) {
       return (
-        <div className="flex h-full w-full items-center rounded-[24px] border border-white/20 bg-white/10 p-2.5">
-          <div className="mt-2 flex w-full items-center gap-2.5 rounded-[14px] bg-white p-2.5 text-[#080D24]">
-            <img
-              src={profile.avatar || profile.portrait}
-              alt="Jay Shapariya"
-              width={40}
-              height={40}
-              className="h-10 w-10 shrink-0 rounded-full object-cover"
-            />
-            <div className="min-w-0">
-              <div className="font-display text-xs font-bold leading-tight">
-                {profile.name}
-              </div>
-              <div className="text-[10px] leading-tight text-[#080D24]/75">
-                {profile.role}
-              </div>
-            </div>
-          </div>
-        </div>
+        <span key={i} className="text-[#FDE68A]">
+          {part}
+        </span>
       );
-    case "list":
-      return (
-        <div className="flex h-full w-full flex-col justify-center gap-2 rounded-[24px] border border-white/20 bg-white/10 p-3 pt-16">
-          {["Flutter", "React Native", "Android"].map((skill) => (
-            <div
-              key={skill}
-              className="flex items-center justify-between rounded-[12px] bg-[#F1F4FA] px-3 py-2 text-xs font-semibold text-[#080D24]"
-            >
-              <span>{skill}</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1C2DE0]" />
-            </div>
-          ))}
-        </div>
-      );
-    case "button":
-      return (
-        <div className="flex h-full w-full items-end justify-end rounded-[24px] border border-white/20 bg-white/5 p-4">
-          <span className="rounded-[14px] bg-gradient-to-r from-[#FF3D7F] to-[#7C3AED] px-3.5 py-2 text-xs font-semibold text-white">
-            Hire me
-          </span>
-        </div>
-      );
-    default:
-      return null;
-  }
-}
-
-function PhoneLoadingOutline({ progress = 0 }) {
-  const perimeter = 900;
-  const pct = Math.max(8, Math.min(100, progress || 18));
-  const offset = perimeter - (perimeter * pct) / 100;
-
-  return (
-    <div
-      className="flex h-full w-full flex-col items-center justify-center gap-3"
-      aria-label="Loading 3D phone"
-    >
-      <svg
-        width="176"
-        height="340"
-        viewBox="0 0 176 340"
-        fill="none"
-        className="overflow-visible"
-      >
-        <rect
-          x="12"
-          y="12"
-          width="152"
-          height="316"
-          rx="28"
-          stroke="rgba(255,255,255,0.2)"
-          strokeWidth="2"
-        />
-        <rect
-          x="12"
-          y="12"
-          width="152"
-          height="316"
-          rx="28"
-          stroke="#00E5FF"
-          strokeWidth="2.5"
-          strokeDasharray={perimeter}
-          strokeDashoffset={offset}
-          style={{ transition: "stroke-dashoffset 220ms ease-out" }}
-        />
-        <rect
-          x="64"
-          y="26"
-          width="48"
-          height="10"
-          rx="5"
-          fill="rgba(255,255,255,0.35)"
-        />
-      </svg>
-      <span className="font-mono text-xs text-white/80">
-        {Math.round(pct)}%
-      </span>
-    </div>
-  );
+    }
+    return <span key={i}>{part}</span>;
+  });
 }
 
 export default function Hero({
   use3D = false,
-  stageReady = false,
-  loadProgress = 0,
+  teardown = false,
+  onToggleTeardown,
   selectedLayerId = "profile",
   onSelectLayer,
-  onLayerTap,
 }) {
-  const stageSlotRef = useRef(null);
   const dragRef = useRef({ active: false, x: 0, y: 0, ry: 0, rx: 0 });
-  const activeLayer =
-    heroLayers.find((layer) => layer.id === selectedLayerId) || heroLayers[0];
+  const swipeStartRef = useRef(null);
+  const labelGroupRefs = useRef({});
+  const lineRefs = useRef({});
+  const dotRefs = useRef({});
+  const labelBoxRefs = useRef({});
 
   useEffect(() => {
-    const updateSlot = () => {
-      if (!stageSlotRef.current) return;
-      const r = stageSlotRef.current.getBoundingClientRect();
-      sceneState.heroSlotRect = {
-        left: r.left,
-        top: r.top,
-        width: r.width,
-        height: r.height,
+    const map = {};
+    heroLayers.forEach((layer) => {
+      map[layer.id] = {
+        get group() {
+          return labelGroupRefs.current[layer.id];
+        },
+        get line() {
+          return lineRefs.current[layer.id];
+        },
+        get dot() {
+          return dotRefs.current[layer.id];
+        },
+        get label() {
+          return labelBoxRefs.current[layer.id];
+        },
       };
-    };
-
-    updateSlot();
-    window.addEventListener("scroll", updateSlot, { passive: true });
-    window.addEventListener("resize", updateSlot);
+    });
+    sceneState.teardownLabelRefs = map;
     return () => {
-      window.removeEventListener("scroll", updateSlot);
-      window.removeEventListener("resize", updateSlot);
+      sceneState.teardownLabelRefs = null;
     };
   }, []);
+
+  useEffect(() => {
+    sceneState.teardown = teardown;
+    if (!teardown) return undefined;
+
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        onToggleTeardown?.();
+        return;
+      }
+      if (
+        e.key === "ArrowRight" ||
+        e.key === "ArrowDown" ||
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowUp"
+      ) {
+        e.preventDefault();
+        const idx = heroLayers.findIndex((l) => l.id === selectedLayerId);
+        const delta =
+          e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+        const nextIdx = (idx + delta + heroLayers.length) % heroLayers.length;
+        onSelectLayer?.(heroLayers[nextIdx].id);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [teardown, selectedLayerId, onSelectLayer, onToggleTeardown]);
 
   const handlePointerMove = (e) => {
     const nx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -168,17 +116,20 @@ export default function Hero({
     if (dragRef.current.active) {
       const dx = e.clientX - dragRef.current.x;
       const dy = e.clientY - dragRef.current.y;
-      // Full 360° free horizontal spin so users can inspect the machined rear camera module!
-      sceneState.dragRotationY = dragRef.current.ry + dx * 0.009;
+      sceneState.dragRotationY = Math.max(
+        -1.2,
+        Math.min(1.2, dragRef.current.ry + dx * 0.007)
+      );
       sceneState.dragRotationX = Math.max(
-        -0.55,
-        Math.min(0.55, dragRef.current.rx + dy * 0.005)
+        -0.4,
+        Math.min(0.4, dragRef.current.rx + dy * 0.004)
       );
     }
   };
 
-  const handleDragStart = (e) => {
-    if (!use3D) return;
+  const handlePointerDown = (e) => {
+    if (!use3D || e.target.closest("a, button")) return;
+    swipeStartRef.current = e.clientX;
     sceneState.draggingHero = true;
     dragRef.current = {
       active: true,
@@ -189,96 +140,261 @@ export default function Hero({
     };
   };
 
-  const handleDragEnd = () => {
+  const handlePointerUp = (e) => {
+    if (teardown && swipeStartRef.current !== null) {
+      const dx = e.clientX - swipeStartRef.current;
+      if (Math.abs(dx) > 48 && window.innerWidth < 768) {
+        const idx = heroLayers.findIndex((l) => l.id === selectedLayerId);
+        const nextIdx =
+          (idx + (dx < 0 ? 1 : -1) + heroLayers.length) % heroLayers.length;
+        onSelectLayer?.(heroLayers[nextIdx].id);
+      }
+    }
+    swipeStartRef.current = null;
     dragRef.current.active = false;
     sceneState.draggingHero = false;
   };
+
+  const activeLayer =
+    heroLayers.find((l) => l.id === selectedLayerId) || heroLayers[2];
 
   return (
     <section
       id="hero"
       data-nav-tone="light"
       onPointerMove={handlePointerMove}
-      onPointerUp={handleDragEnd}
-      onPointerCancel={handleDragEnd}
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-[calc(88px+env(safe-area-inset-bottom))] pt-24 text-white lg:pb-14"
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      className="relative flex h-[100svh] min-h-[600px] flex-col justify-between overflow-hidden bg-transparent pb-[calc(78px+env(safe-area-inset-bottom))] pt-16 text-white md:pb-8"
       style={{
-        backgroundColor: "#0D1768",
         backgroundImage:
-          "radial-gradient(64% 62% at 74% 50%, rgba(59, 82, 255, 0.72) 0%, rgba(28, 45, 224, 0.45) 42%, rgba(6, 10, 29, 0.96) 100%), radial-gradient(40% 42% at 14% 18%, rgba(0, 229, 255, 0.2) 0%, rgba(6, 10, 29, 0) 70%)",
+          "radial-gradient(58% 60% at 50% 48%, rgba(88, 108, 255, 0.5) 0%, rgba(36, 54, 232, 0) 70%)",
+        touchAction: "pan-y",
       }}
     >
-      {/* Subtle architectural blueprint grid overlay */}
+      {/* Desktop giant display name sitting BEHIND the z-[1] transparent 3D Canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 studio-grid-dark opacity-70"
-      />
+        className="pointer-events-none absolute inset-0 z-0 hidden items-center justify-center md:flex"
+        style={{ paddingBottom: "8vh" }}
+      >
+        <h1
+          className={`select-none whitespace-nowrap text-center font-display font-bold uppercase tracking-[-0.04em] text-white transition-opacity duration-300 ${
+            teardown ? "opacity-20" : "opacity-90"
+          }`}
+          style={{
+            fontSize: "clamp(5.2rem, 11.4vw, 13rem)",
+            lineHeight: 0.88,
+          }}
+        >
+          Jay Shapariya
+        </h1>
+      </div>
 
-      <div className="studio-container relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-        {/* Left column: bold typography & clear CTAs */}
-        <div className="lg:col-span-7">
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/95 backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#3DDC84] shadow-[0_0_12px_#3DDC84]" />
-            <span>{profile.availability}</span>
+      {/* Desktop top spacer + center phone tap hit zone */}
+      <div className="relative z-[2] flex flex-1 items-center justify-center">
+        {/* Tap/fallback phone center target (static HTML phone shown only when WebGL/motion off) */}
+        {!use3D && (
+          <div className="w-[228px] rounded-[36px] border-[6px] border-[#0C1030] bg-[#1623B8] p-2.5 shadow-2xl sm:w-[258px]">
+            <div className="flex aspect-[9/18.5] flex-col overflow-hidden rounded-[26px] bg-[#EEF1F8] p-3.5 text-[#0C1030]">
+              <div className="mx-auto mb-3 h-3.5 w-16 rounded-full bg-[#0C1030]" />
+              <div className="flex items-center justify-between rounded-[12px] bg-[#0C1030] px-3 py-2 text-xs font-semibold text-white">
+                <span>{profile.name}</span>
+                <span className="inline-flex items-center gap-1 text-[10px] text-[#3DDC84]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3DDC84]" />
+                  LIVE
+                </span>
+              </div>
+              <div className="mt-3 flex items-center gap-2.5 rounded-[14px] bg-white p-2.5 shadow-sm">
+                <img
+                  src={profile.avatar || profile.portrait}
+                  alt={profile.name}
+                  className="h-10 w-10 shrink-0 rounded-full object-cover"
+                />
+                <div className="min-w-0">
+                  <div className="truncate font-display text-xs font-bold">
+                    {profile.name}
+                  </div>
+                  <div className="text-[10px] text-[#0C1030]/70">
+                    {profile.experience.label} yrs · {profile.city}
+                  </div>
+                </div>
+              </div>
+              <div className="mt-2.5 space-y-2">
+                <div className="rounded-[12px] bg-white px-3 py-2.5 text-left shadow-sm">
+                  <div className="text-xs font-bold">Flutter</div>
+                  <div className="text-[10px] text-[#0C1030]/65">
+                    Phone · Tablet · Android TV
+                  </div>
+                </div>
+                <div className="rounded-[12px] bg-white px-3 py-2.5 text-left shadow-sm">
+                  <div className="text-xs font-bold">React Native</div>
+                  <div className="text-[10px] text-[#0C1030]/65">
+                    Cross-platform iOS &amp; Android
+                  </div>
+                </div>
+                <div className="rounded-[12px] bg-white px-3 py-2.5 text-left shadow-sm">
+                  <div className="text-xs font-bold">Native Android</div>
+                  <div className="text-[10px] text-[#0C1030]/65">
+                    Kotlin · Java · Telecom APIs
+                  </div>
+                </div>
+              </div>
+              <div className="mt-auto pt-3">
+                <div className="rounded-full bg-[#2436E8] py-2 text-center text-xs font-semibold text-white">
+                  {profile.role}
+                </div>
+              </div>
+            </div>
           </div>
+        )}
+      </div>
 
-          <h1 className="display-hero text-white">
-            <span className="block">{profile.firstName}</span>
-            <span className="block bg-gradient-to-r from-white via-[#DDE6FF] to-[#00E5FF] bg-clip-text text-transparent">
-              {profile.lastName}
-            </span>
+      {/* Desktop Take-it-apart button positioned directly below the phone inside Hero */}
+      {use3D && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[3] hidden justify-center md:flex">
+          <button
+            type="button"
+            onClick={onToggleTeardown}
+            className="pressable pointer-events-auto inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/30 bg-[#0C1030]/[0.85] px-5 text-sm font-semibold text-white backdrop-blur-md hover:border-white/60 hover:bg-[#0C1030]"
+          >
+            <LuLayers className="h-4 w-4 text-[#3DDC84]" aria-hidden="true" />
+            <span>{teardown ? "Put it back" : "Take it apart"}</span>
+          </button>
+        </div>
+      )}
+
+      {/* Desktop bottom row: availability + one-line intro left, CTAs + icons right */}
+      <div className="studio-container relative z-[2] mt-auto">
+        {/* Mobile layout (phone occupies top 52svh, copy + CTA compact below) */}
+        <div className="flex flex-col items-start md:hidden">
+          {use3D && (
+            <button
+              type="button"
+              onClick={onToggleTeardown}
+              className="pressable mb-2 inline-flex min-h-[36px] items-center gap-1.5 self-center rounded-full border border-white/25 bg-[#0C1030]/[0.82] px-3.5 text-xs font-semibold text-white backdrop-blur-md"
+            >
+              <LuLayers className="h-3.5 w-3.5 text-[#3DDC84]" aria-hidden="true" />
+              <span>{teardown ? "Put it back" : "Take it apart"}</span>
+            </button>
+          )}
+
+          {teardown && (
+            <div className="mb-3 w-full rounded-[14px] border border-white/20 bg-[#0C1030]/[0.92] px-3.5 py-2 text-xs text-white backdrop-blur-md">
+              <div className="flex items-center justify-between text-[11px] text-white/65">
+                <span className="font-semibold text-white">
+                  {activeLayer.name}
+                </span>
+                <span>Swipe to switch layer</span>
+              </div>
+              <code className="mt-1 block truncate text-[11px]">
+                {highlightFlutterLine(activeLayer.code)}
+              </code>
+            </div>
+          )}
+
+          <h1 className="font-display text-[2.45rem] font-bold leading-[0.98] tracking-[-0.03em] text-white">
+            {profile.name}
           </h1>
-
-          <p className="mt-4 font-mono text-xs tracking-wide text-[#00E5FF]/90 sm:text-sm">
-            {profile.tagline}
-          </p>
-
-          <p className="mt-5 max-w-[50ch] text-[1.0625rem] leading-[1.65] text-white/85 sm:text-lg">
+          <p className="mt-2 max-w-[34ch] text-[0.95rem] leading-snug text-white/85">
             {profile.heroLine}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex w-full items-center justify-between gap-2">
             <a
               href="#apps"
               onClick={() => trackEvent("hero_connect_click")}
-              className="pressable inline-flex min-h-[50px] items-center gap-2 rounded-[14px] bg-white px-6 text-sm font-semibold text-[#0D1768] no-underline shadow-[0_14px_34px_-12px_rgba(0,229,255,0.6)] hover:bg-[#F1F4FA]"
+              className="pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] bg-white px-4 text-sm font-semibold text-[#0C1030] no-underline"
             >
-              <span>Explore the apps</span>
+              <span>See my apps</span>
               <LuArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("hero_resume_view")}
-              className="pressable inline-flex min-h-[50px] items-center gap-2 rounded-[14px] border border-white/30 bg-white/10 px-6 text-sm font-semibold text-white no-underline backdrop-blur-md hover:bg-white/20"
-            >
-              <LuFileText className="h-4 w-4" aria-hidden="true" />
-              <span>View resume</span>
-            </a>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={profile.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Schedule a call"
+                onClick={() => trackEvent("hero_meet_click")}
+                className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/20 bg-white/10 text-white no-underline"
+              >
+                <LuCalendar className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                onClick={() =>
+                  trackEvent("hero_social_click", { platform: "linkedin" })
+                }
+                className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/20 bg-white/10 text-white no-underline"
+              >
+                <FaLinkedin className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                onClick={() =>
+                  trackEvent("hero_social_click", { platform: "github" })
+                }
+                className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/20 bg-white/10 text-white no-underline"
+              >
+                <FaGithub className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
 
-            <a
-              href="#about"
-              className="pressable inline-flex min-h-[50px] items-center gap-2 rounded-[14px] px-4 text-sm font-medium text-white/85 underline underline-offset-4 hover:text-white"
-            >
-              <span>About me</span>
-            </a>
+        {/* Desktop bottom bar */}
+        <div className="hidden items-end justify-between gap-6 md:flex">
+          <div>
+            <div className="mb-2 inline-flex items-center gap-2 text-xs font-medium text-white/90">
+              <span className="h-2 w-2 rounded-full bg-[#3DDC84]" />
+              <span>{profile.availability}</span>
+            </div>
+            <p className="max-w-[38ch] text-base leading-snug text-white/90 lg:text-[1.06rem]">
+              {profile.heroLine}
+            </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <a
-              href={profile.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("hero_meet_click")}
-              className="pressable inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border border-white/15 bg-white/5 px-3.5 text-sm font-medium text-white/90 no-underline hover:bg-white/15"
-            >
-              <LuCalendar className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
-              <span>Schedule a call</span>
-            </a>
+          <div className="flex flex-col items-end gap-2.5">
+            <div className="flex items-center gap-2.5">
+              <a
+                href="#apps"
+                onClick={() => trackEvent("hero_connect_click")}
+                className="pressable inline-flex min-h-[46px] items-center gap-2 rounded-[13px] bg-white px-5 text-sm font-semibold text-[#0C1030] no-underline hover:bg-[#EEF1F8]"
+              >
+                <span>See my apps</span>
+                <LuArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("hero_resume_view")}
+                className="pressable inline-flex min-h-[46px] items-center gap-2 rounded-[13px] border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white no-underline backdrop-blur-md hover:bg-white/20"
+              >
+                <LuFileText className="h-4 w-4" aria-hidden="true" />
+                <span>View resume</span>
+              </a>
+            </div>
 
             <div className="flex items-center gap-2">
+              <a
+                href={profile.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Schedule a call"
+                onClick={() => trackEvent("hero_meet_click")}
+                className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/20 bg-white/10 text-white no-underline hover:bg-white/20"
+              >
+                <LuCalendar className="h-4 w-4" aria-hidden="true" />
+              </a>
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
@@ -287,9 +403,9 @@ export default function Hero({
                 onClick={() =>
                   trackEvent("hero_social_click", { platform: "linkedin" })
                 }
-                className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/20 bg-white/10 text-white no-underline hover:bg-white/20"
+                className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/20 bg-white/10 text-white no-underline hover:bg-white/20"
               >
-                <FaLinkedin className="h-5 w-5" aria-hidden="true" />
+                <FaLinkedin className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href={profile.githubUrl}
@@ -299,117 +415,82 @@ export default function Hero({
                 onClick={() =>
                   trackEvent("hero_social_click", { platform: "github" })
                 }
-                className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/20 bg-white/10 text-white no-underline hover:bg-white/20"
+                className="pressable inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/20 bg-white/10 text-white no-underline hover:bg-white/20"
               >
-                <FaGithub className="h-5 w-5" aria-hidden="true" />
+                <FaGithub className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Right column: 3D hardware teardown anchor + glass widget code inspector */}
-        <div className="lg:col-span-5">
-          <div className="mx-auto flex w-full max-w-[460px] flex-col items-center">
-            <div
-              ref={stageSlotRef}
-              data-hero-stage
-              onPointerDown={handleDragStart}
-              className={`relative h-[350px] w-full select-none sm:h-[410px] lg:h-[440px] ${
-                use3D ? "cursor-grab active:cursor-grabbing" : ""
-              }`}
-              style={{
-                perspective: "1200px",
-                touchAction: "pan-y",
-              }}
-              aria-hidden={use3D ? "true" : undefined}
-            >
-              {use3D ? (
-                !stageReady && <PhoneLoadingOutline progress={loadProgress} />
-              ) : (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-1 left-1/2 h-10 w-56 -translate-x-1/2 rounded-full bg-[#060A1D]/60 blur-xl"
-                  />
-                  {heroLayers.map((layer, index) => {
-                    const isSelected = layer.id === selectedLayerId;
-                    const shiftX = (index - 2) * 24;
-                    const shiftY = (2 - index) * 22 + (isSelected ? -10 : 0);
-                    const z = index * 24 + (isSelected ? 18 : 0);
-                    return (
-                      <div
-                        key={layer.id}
-                        aria-hidden="true"
-                        onClick={() => onLayerTap?.(layer.id)}
-                        onMouseEnter={() => onSelectLayer?.(layer.id)}
-                        className="absolute left-1/2 top-1/2 h-[270px] w-[184px] cursor-pointer rounded-[26px] border-2 bg-transparent p-0 text-left transition-all duration-300 ease-studio sm:h-[296px] sm:w-[198px]"
-                        style={{
-                          borderColor: isSelected
-                            ? "var(--bounds)"
-                            : "rgba(255,255,255,0.22)",
-                          transform: `translate(-50%, -50%) translate3d(${shiftX}px, ${shiftY}px, ${z}px) rotateX(10deg) rotateY(-28deg)`,
-                          zIndex: isSelected ? 20 : index + 1,
-                        }}
-                      >
-                        <LayerFace layerId={layer.id} />
-                      </div>
-                    );
-                  })}
-                </>
-              )}
-            </div>
+      {/* Desktop interactive SVG leader-line labels for "Take it apart" mode (updated directly in useFrame) */}
+      <div
+        aria-hidden={!teardown}
+        className={`pointer-events-none fixed inset-0 z-[3] hidden ${
+          teardown ? "md:block" : ""
+        }`}
+      >
+        <svg className="absolute inset-0 h-full w-full overflow-visible">
+          {heroLayers.map((layer) => {
+            const isActive = layer.id === selectedLayerId;
+            return (
+              <g
+                key={layer.id}
+                ref={(el) => {
+                  labelGroupRefs.current[layer.id] = el;
+                }}
+                style={{ opacity: 0, transition: "opacity 160ms ease" }}
+              >
+                <circle
+                  ref={(el) => {
+                    dotRefs.current[layer.id] = el;
+                  }}
+                  r="4"
+                  fill={isActive ? "#3DDC84" : "#FFFFFF"}
+                />
+                <line
+                  ref={(el) => {
+                    lineRefs.current[layer.id] = el;
+                  }}
+                  stroke={isActive ? "#3DDC84" : "rgba(255,255,255,0.55)"}
+                  strokeWidth={isActive ? "2" : "1"}
+                />
+              </g>
+            );
+          })}
+        </svg>
 
-            {/* Interactive widget layer pills */}
-            <div
-              className="mt-2 flex flex-wrap justify-center gap-1.5"
-              role="group"
-              aria-label="Inspect UI layer code"
-            >
-              {heroLayers.map((layer) => {
-                const isSelected = layer.id === selectedLayerId;
-                return (
-                  <button
-                    key={layer.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => onLayerTap?.(layer.id)}
-                    onMouseEnter={() => onSelectLayer?.(layer.id)}
-                    className={`pressable min-h-[40px] rounded-[11px] border px-3 text-xs font-semibold backdrop-blur-md ${
-                      isSelected
-                        ? "border-[#FF3D7F] bg-[#080D24]/88 text-white shadow-[0_6px_18px_-6px_rgba(255,61,127,0.75)]"
-                        : "border-white/20 bg-white/10 text-white/85 hover:bg-white/20"
-                    }`}
-                  >
-                    {layer.name}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Frosted glass code inspector HUD */}
-            <div className="mt-3 w-full rounded-[16px] border border-white/18 bg-[#060A1D]/76 px-4 py-3 text-left backdrop-blur-xl">
-              <div className="flex items-center justify-between gap-2 text-xs text-white/75">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                  <LuSparkles
-                    className="h-3.5 w-3.5 text-[#00E5FF]"
-                    aria-hidden="true"
-                  />
-                  <span>{activeLayer.name}</span>
-                </span>
-                <span className="font-mono text-[11px] text-[#00E5FF]">
-                  {activeLayer.draws}
-                </span>
+        {teardown &&
+          heroLayers.map((layer) => {
+            const isActive = layer.id === selectedLayerId;
+            return (
+              <div
+                key={layer.id}
+                ref={(el) => {
+                  labelBoxRefs.current[layer.id] = el;
+                }}
+                className="pointer-events-auto absolute left-0 top-0"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectLayer?.(layer.id)}
+                  className={`pressable rounded-[10px] border px-3 py-1.5 text-left text-xs font-semibold backdrop-blur-md ${
+                    isActive
+                      ? "border-[#3DDC84] bg-[#0C1030]/[0.92] text-white"
+                      : "border-white/25 bg-[#0C1030]/65 text-white/85 hover:border-white/60"
+                  }`}
+                >
+                  <span className="block">{layer.name}</span>
+                  {isActive && (
+                    <code className="mt-1 block max-w-[420px] whitespace-nowrap text-[11px] font-normal">
+                      {highlightFlutterLine(layer.code)}
+                    </code>
+                  )}
+                </button>
               </div>
-              <pre className="mt-1.5 whitespace-pre-wrap break-words text-[11px] leading-relaxed text-[#E4EBFF] sm:text-xs">
-                <code>{activeLayer.code}</code>
-              </pre>
-            </div>
-
-            <p className="mt-2.5 text-center font-mono text-[11px] text-white/70">
-              {profile.heroHint}
-            </p>
-          </div>
-        </div>
+            );
+          })}
       </div>
     </section>
   );

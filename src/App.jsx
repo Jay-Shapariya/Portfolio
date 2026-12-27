@@ -4,6 +4,7 @@ import useAnalytics from "./hooks/useAnalytics";
 import useReducedMotion from "./hooks/useReducedMotion";
 import useDeviceTier from "./hooks/useDeviceTier";
 import useSmoothScroll from "./hooks/useSmoothScroll";
+import useContinuousBackground from "./hooks/useContinuousBackground";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Nav from "./components/Nav";
 import Hero from "./sections/Hero";
@@ -12,7 +13,6 @@ import Apps from "./sections/Apps";
 import AllApps from "./sections/AllApps";
 import Stack from "./sections/Stack";
 import Releases from "./sections/Releases";
-import Education from "./sections/Education";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import { stackLayers } from "./data/skills";
@@ -23,13 +23,22 @@ export default function App() {
   useAnalytics();
   const reducedMotion = useReducedMotion();
   useSmoothScroll(reducedMotion);
-  const { webglSupported, dpr, allowShadows } = useDeviceTier();
+  useContinuousBackground();
+  const { webglSupported, slabCount, dpr, allowShadows } = useDeviceTier();
 
   const [mount3D, setMount3D] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
   const [stageReady, setStageReady] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
   const [selectedLayerId, setSelectedLayerId] = useState("profile");
+  const [teardown, setTeardown] = useState(false);
+  const [appsState, setAppsState] = useState({
+    slotIndex: 0,
+    appId: "eatbinary-go",
+    screenIndex: 0,
+    momentType: "three-devices",
+    momentTrigger: 0,
+  });
   const [activeStackLayerId, setActiveStackLayerId] = useState(
     stackLayers[0].id
   );
@@ -47,15 +56,8 @@ export default function App() {
     return () => window.cancelAnimationFrame(id);
   }, [enable3D]);
 
-  const handleLayerTap = useCallback((layerId) => {
-    setSelectedLayerId((prev) => {
-      if (layerId === "button" && prev === "button") {
-        document
-          .getElementById("contact")
-          ?.scrollIntoView({ behavior: "smooth" });
-      }
-      return layerId;
-    });
+  const handleToggleTeardown = useCallback(() => {
+    setTeardown((prev) => !prev);
   }, []);
 
   const handleContextLost = useCallback(() => {
@@ -73,11 +75,14 @@ export default function App() {
         <ErrorBoundary onError={handleContextLost} fallback={null}>
           <Suspense fallback={null}>
             <LazyStage
+              slabCount={slabCount}
               dprRange={dpr}
               allowShadows={allowShadows}
               selectedLayerId={selectedLayerId}
               onSelectLayer={setSelectedLayerId}
-              onLayerTap={handleLayerTap}
+              teardown={teardown}
+              onToggleTeardown={handleToggleTeardown}
+              appsState={appsState}
               activeStackLayerId={activeStackLayerId}
               onSelectStackLayer={setActiveStackLayerId}
               onReady={() => setStageReady(true)}
@@ -94,12 +99,16 @@ export default function App() {
           use3D={enable3D}
           stageReady={stageReady}
           loadProgress={loadProgress}
+          teardown={teardown}
+          onToggleTeardown={handleToggleTeardown}
           selectedLayerId={selectedLayerId}
           onSelectLayer={setSelectedLayerId}
-          onLayerTap={handleLayerTap}
         />
         <Assemble use3D={enable3D} reducedMotion={reducedMotion} />
-        <Apps reducedMotion={reducedMotion} />
+        <Apps
+          reducedMotion={reducedMotion}
+          onAppsStateChange={setAppsState}
+        />
         <AllApps />
         <Stack
           use3D={enable3D}
@@ -107,7 +116,6 @@ export default function App() {
           onSelectLayer={setActiveStackLayerId}
         />
         <Releases />
-        <Education />
         <Contact use3D={enable3D} />
       </main>
       <Footer />

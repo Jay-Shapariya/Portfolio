@@ -8,7 +8,8 @@ export const DEVICE_SPECS = {
     corner: 0.155,
     inset: 0.036,
     bevel: 0.015,
-    cameraPill: { width: 0.23, height: 0.054, yOffset: 0.072 },
+    // Sits squarely inside the 140px status band of the 1080×2360 screen (41px–99px).
+    cameraPill: { width: 0.22, height: 0.05, yOffset: 0.06 },
   },
   tablet: {
     width: 2.05,
@@ -17,7 +18,16 @@ export const DEVICE_SPECS = {
     corner: 0.1,
     inset: 0.04,
     bevel: 0.012,
-    cameraPill: { width: 0.05, height: 0.05, yOffset: 0.045 },
+    cameraPill: { width: 0.046, height: 0.046, yOffset: 0.04 },
+  },
+  tabletPortrait: {
+    width: 1.32,
+    height: 2.05,
+    depth: 0.075,
+    corner: 0.1,
+    inset: 0.04,
+    bevel: 0.012,
+    cameraPill: null,
   },
   tv: {
     width: 2.95,

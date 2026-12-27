@@ -118,17 +118,12 @@ export default function Contact({ use3D = false }) {
     <section
       id="contact"
       data-nav-tone="light"
-      className="relative overflow-hidden py-24 text-white md:py-32"
+      className="relative overflow-hidden bg-transparent py-20 text-white md:py-24"
       style={{
-        backgroundColor: "#0D1768",
         backgroundImage:
-          "radial-gradient(56% 54% at 78% 48%, rgba(59, 82, 255, 0.65) 0%, rgba(28, 45, 224, 0.42) 45%, rgba(6, 10, 29, 0.96) 100%), radial-gradient(36% 36% at 15% 20%, rgba(61, 220, 132, 0.14) 0%, rgba(6, 10, 29, 0) 70%)",
+          "radial-gradient(52% 50% at 78% 48%, rgba(74, 91, 255, 0.42) 0%, rgba(36, 54, 232, 0) 70%)",
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 studio-grid-dark opacity-55"
-      />
       <div className="studio-container relative z-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
         {/* Left: form + direct contact */}
         <div className="lg:col-span-7">
@@ -318,12 +313,12 @@ export default function Contact({ use3D = false }) {
           </div>
         </div>
 
-        {/* Right: 3D Contact phone slot (throttled 100ms canvas texture) or HTML fallback */}
-        <div className="flex justify-center lg:col-span-5 lg:justify-end">
+        {/* Right: Pinned 3D Contact phone slot (stays fully visible beside the form) */}
+        <div className="flex justify-center lg:sticky lg:top-24 lg:col-span-5 lg:justify-end">
           <div
             ref={slotRef}
             data-contact-stage
-            className="flex min-h-[480px] w-full max-w-[320px] items-center justify-center"
+            className="flex min-h-[420px] w-full max-w-[320px] items-center justify-center sm:min-h-[500px]"
           >
             {!use3D && (
               <div className="relative w-full max-w-[300px] rounded-[38px] border-[6px] border-[#0C1030] bg-[#0C1030] p-2.5 text-[#0C1030]">

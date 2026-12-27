@@ -1,0 +1,227 @@
+{
+  "eatbinary-go": {
+    "screens": [
+      "/screens/eatbinary-go/01.webp",
+      "/screens/eatbinary-go/02.webp",
+      "/screens/eatbinary-go/03.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (in)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/ed/95/d8ed952b-1de6-4e97-693b-f1f521ec5c4f/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-10-27_at_10.58.08.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e7/95/d6/e795d6d3-92e6-12ea-7178-1e93d3b68e6f/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-10-27_at_10.58.30.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9e/89/72/9e89726d-556c-5549-0a9c-e4883a2484f6/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-10-27_at_10.58.57.png/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "03.jpg",
+      "05.jpg",
+      "06.jpg"
+    ]
+  },
+  "eatbinary-hub": {
+    "screens": [
+      "/screens/eatbinary-hub/01.webp",
+      "/screens/eatbinary-hub/02.webp",
+      "/screens/eatbinary-hub/03.webp"
+    ],
+    "deviceType": "tabletPortrait",
+    "width": 1007,
+    "height": 1600,
+    "source": "google-play (com.eatbinary.hub)",
+    "sourceUrls": [
+      "https://play-lh.googleusercontent.com/pcsb/AEecphYBy_cJdITY3oaplBjuMhCamWZLsKHJkGQXKv2q825fKPTerFFNYz9-of6Zf-pQA-08YUtRS2pEP1nZIpkMjJzYWQ2d6w=w2560-h2560",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZ6gs1_XEP35Y8wMr6D9KJl2cnrFM3hJpNSS0aMdSCV9qF9NjtgTWc_-Vc-LK9rlSXn4tRJEhBDWmtNdN9ggmeIhcdniDY=w2560-h2560",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZHmOynaTYyA7hr8OF6O_cb4WsibuVqojp2xLUvz-gAeh4unsc3Lx3VPPINVkat90LnYLonhqUh_eZ_raeChchEvN-QCGc=w2560-h2560"
+    ],
+    "originFiles": [
+      "15.png",
+      "12.png",
+      "10.png"
+    ]
+  },
+  "eatbinary-signage": {
+    "screens": [
+      "/screens/eatbinary-signage/01.webp",
+      "/screens/eatbinary-signage/02.webp",
+      "/screens/eatbinary-signage/03.webp"
+    ],
+    "deviceType": "tv",
+    "width": 1920,
+    "height": 1064,
+    "source": "google-play (com.eatbinary.signage)",
+    "sourceUrls": [
+      "https://play-lh.googleusercontent.com/tHmj4ExoYhNMKwdoBY0bnN_2g5Rmrlzv3kUw3bTqqpsFC8pN8OV0rH7GWOFOcyneswrKvmEWV2uWAod5_hg2=w2560-h2560",
+      "https://play-lh.googleusercontent.com/MgI5MXfOOJKr08MkaOZ8M0l8e968qw-QymtQmoI6VfJHRitfvcmd-tVCO6rCOD48GN_WmTZOzI0Uj387p76R=w2560-h2560",
+      "https://play-lh.googleusercontent.com/l6uW1uwnGOuzwpMmBe-DtkVANv6dR2vQeOO_KfvOterke4FYVxloLzhXSglQdL8K4xQoEu3SO-hj_GdmC-jMlA=w2560-h2560"
+    ],
+    "originFiles": [
+      "03.png",
+      "04.png",
+      "05.png"
+    ]
+  },
+  "suraksha-setu": {
+    "screens": [
+      "/screens/suraksha-setu/01.webp",
+      "/screens/suraksha-setu/02.webp",
+      "/screens/suraksha-setu/03.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (in)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e6/61/6c/e6616c93-d50f-cb0e-bbf8-46c6e378cdf6/Frame_4.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/32/91/c532918e-e980-631e-fe96-7c45e87f6d3b/Frame_6.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/52/12/65/52126526-0588-b88c-f833-dd05b8336028/Frame_5.png/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "01.jpg",
+      "07.jpg",
+      "08.jpg"
+    ]
+  },
+  "smart-card": {
+    "screens": [
+      "/screens/smart-card/01.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (us)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a0/b9/86/a0b98643-4a64-2abd-59ab-e6b211b8d007/4.jpg/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "05.jpg"
+    ]
+  },
+  "wetrain-ae": {
+    "screens": [
+      "/screens/wetrain-ae/01.webp",
+      "/screens/wetrain-ae/02.webp",
+      "/screens/wetrain-ae/03.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (pk)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dd/24/4b/dd244bb7-10f3-e91f-7cf0-ab1ea934dce3/7fc8a2aa-e3d1-476e-93cc-0ada09de852b_Frame_19029.jpg/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c8/f2/01/c8f201d1-2704-1480-0d61-13c49745539d/2582f123-d4f7-4831-ad89-d729924acfc9_Frame_1000001487.jpg/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/99/3c/bd993c93-be40-55ed-58f9-42c833e476e8/8a193f86-d979-4d60-aaf8-55d0861a7baa_Frame_1000001485.jpg/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "09.jpg",
+      "05.jpg",
+      "10.jpg"
+    ]
+  },
+  "opsbinary": {
+    "screens": [
+      "/screens/opsbinary/01.webp",
+      "/screens/opsbinary/02.webp",
+      "/screens/opsbinary/03.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (us)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/08/d1/20/08d1203d-b0aa-3220-7584-df5234f5f075/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-09-23_at_18.08.15.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/33/27/4b/33274b07-7569-2bd8-6e27-c1907b9e722d/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-09-23_at_18.12.11.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/8c/a1/488ca1fd-ae79-f01e-2b1b-b7de3a1e4241/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-09-23_at_18.19.38.png/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "03.jpg",
+      "05.jpg",
+      "09.jpg"
+    ]
+  },
+  "eat-at-home": {
+    "screens": [
+      "/screens/eat-at-home/01.webp",
+      "/screens/eat-at-home/02.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (in)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a3/bd/d9/a3bdd9e6-885d-ede5-bafb-95d5cfabb345/4.jpg/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8a/31/37/8a3137b8-89a6-daa2-b973-56fd333ffd29/3.jpg/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "03.jpg",
+      "04.jpg"
+    ]
+  },
+  "eat-at-home-host": {
+    "screens": [
+      "/screens/eat-at-home-host/01.webp",
+      "/screens/eat-at-home-host/02.webp",
+      "/screens/eat-at-home-host/03.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (in)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/47/f2/4e/47f24e38-ae31-1c00-5d6a-ae788dcc10bd/26d4f3a8-0171-4951-a77d-0c0a286d3c19_EatAtHome_Host_App_1320x2868-08.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8d/68/4c/8d684c75-2ebb-1ab8-da42-8ff56973f739/651caeb8-7357-4c9d-9185-301780bd4e4f_EatAtHome_Host_App_1320x2868-05.png/1290x2796bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/96/a2/d396a2af-0bb9-abba-dc72-3295f0d318ba/941a0c78-8fab-43dc-83a4-7a2b882aa9ba_EatAtHome_Host_App_1320x2868-10.png/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "07.jpg",
+      "04.jpg",
+      "08.jpg"
+    ]
+  },
+  "hudlr": {
+    "screens": [
+      "/screens/hudlr/01.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "google-play (com.hudlrio)",
+    "sourceUrls": [
+      "https://play-lh.googleusercontent.com/1ERzdWRqVHyVMo0Szyr3KNQic8rRO56K_4M3KpTdOtBF323WrLiUSp4Dak2Smax72CHTU45avTWIytTSLMCueTQ=w2560-h2560"
+    ],
+    "originFiles": [
+      "06.png"
+    ]
+  },
+  "hrms": {
+    "screens": [
+      "/screens/hrms/01.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "app-store (in)",
+    "sourceUrls": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6c/5e/d9/6c5ed9b9-91f8-79a3-6b88-43d8813a1046/Frame_4.jpg/1290x2796bb.jpg"
+    ],
+    "originFiles": [
+      "02.jpg"
+    ]
+  },
+  "sampark-setu": {
+    "screens": [
+      "/screens/sampark-setu/01.webp"
+    ],
+    "deviceType": "phone",
+    "width": 1080,
+    "height": 2360,
+    "source": "google-play (com.vikastrust.samparksetu)",
+    "sourceUrls": [
+      "https://play-lh.googleusercontent.com/IDv8RQgFmuyWQyge-YqeVgtx3Asxies_yLxXQbX7BNCyb-mU2N9bqWUO8D9vR0b2Eg5OpjYNDMYBI5Xh3LGssg=w2560-h2560"
+    ],
+    "originFiles": [
+      "04.png"
+    ]
+  }
+}

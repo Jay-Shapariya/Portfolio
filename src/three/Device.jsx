@@ -1,4 +1,6 @@
 import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
 import {
   DEVICE_SPECS,
   createDeviceBodyGeometry,
@@ -18,6 +20,21 @@ export default function Device({
   children,
 }) {
   const spec = DEVICE_SPECS[variant] || DEVICE_SPECS.phone;
+  const { gl } = useThree();
+
+  // Ensure every screen texture uses sRGB, max anisotropy, mipmaps, and clean 1:1 UV mapping.
+  useEffect(() => {
+    if (!screenTexture) return;
+    const maxAniso = gl?.capabilities?.getMaxAnisotropy?.() || 8;
+    screenTexture.colorSpace = THREE.SRGBColorSpace;
+    screenTexture.generateMipmaps = true;
+    screenTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    screenTexture.magFilter = THREE.LinearFilter;
+    screenTexture.anisotropy = maxAniso;
+    screenTexture.repeat.set(1, 1);
+    screenTexture.offset.set(0, 0);
+    screenTexture.needsUpdate = true;
+  }, [screenTexture, gl]);
 
   const {
     bodyGeo,
@@ -96,6 +113,7 @@ export default function Device({
       {showScreen && (
         <mesh geometry={screenGeo} position={[0, 0, frontZ]}>
           <meshBasicMaterial
+            key={screenTexture ? "mapped" : "solid"}
             map={screenTexture || undefined}
             color={screenTexture ? "#FFFFFF" : screenColor}
             toneMapped={false}
@@ -103,17 +121,17 @@ export default function Device({
         </mesh>
       )}
 
-      {/* Subtle glass clearcoat glare layer */}
+      {/* Subtle glass clearcoat glare layer (<= 0.04 opacity) */}
       {showScreen && (
         <mesh geometry={screenGeo} position={[0, 0, frontZ + 0.0015]}>
           <meshPhysicalMaterial
             transparent
-            opacity={0.08}
+            opacity={0.035}
             color="#FFFFFF"
-            roughness={0.06}
-            metalness={0.1}
-            clearcoat={1}
-            clearcoatRoughness={0.05}
+            roughness={0.08}
+            metalness={0.05}
+            clearcoat={0.6}
+            clearcoatRoughness={0.08}
             depthWrite={false}
           />
         </mesh>
@@ -242,11 +260,11 @@ export default function Device({
         </group>
       )}
 
-      {/* Machined side buttons for phone */}
+      {/* Machined side buttons for phone (same color as frame, sticking out <= 0.006) */}
       {variant === "phone" && (
         <group>
-          <mesh position={[spec.width / 2 + spec.bevel + 0.008, 0.28, 0]}>
-            <boxGeometry args={[0.024, 0.28, 0.04]} />
+          <mesh position={[spec.width / 2 + spec.bevel, 0.28, 0]}>
+            <boxGeometry args={[0.012, 0.28, 0.036]} />
             <meshStandardMaterial
               color={frameTint}
               metalness={0.85}
@@ -254,17 +272,17 @@ export default function Device({
             />
           </mesh>
           {/* Action button */}
-          <mesh position={[-spec.width / 2 - spec.bevel - 0.008, 0.56, 0]}>
-            <boxGeometry args={[0.024, 0.11, 0.04]} />
+          <mesh position={[-spec.width / 2 - spec.bevel, 0.56, 0]}>
+            <boxGeometry args={[0.012, 0.11, 0.036]} />
             <meshStandardMaterial
-              color="#FF3D7F"
-              metalness={0.65}
-              roughness={0.28}
+              color={frameTint}
+              metalness={0.85}
+              roughness={0.22}
             />
           </mesh>
           {/* Volume up */}
-          <mesh position={[-spec.width / 2 - spec.bevel - 0.008, 0.34, 0]}>
-            <boxGeometry args={[0.024, 0.2, 0.04]} />
+          <mesh position={[-spec.width / 2 - spec.bevel, 0.34, 0]}>
+            <boxGeometry args={[0.012, 0.2, 0.036]} />
             <meshStandardMaterial
               color={frameTint}
               metalness={0.85}
@@ -272,8 +290,8 @@ export default function Device({
             />
           </mesh>
           {/* Volume down */}
-          <mesh position={[-spec.width / 2 - spec.bevel - 0.008, 0.08, 0]}>
-            <boxGeometry args={[0.024, 0.2, 0.04]} />
+          <mesh position={[-spec.width / 2 - spec.bevel, 0.08, 0]}>
+            <boxGeometry args={[0.012, 0.2, 0.036]} />
             <meshStandardMaterial
               color={frameTint}
               metalness={0.85}
