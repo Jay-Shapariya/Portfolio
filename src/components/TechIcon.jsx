@@ -1,4 +1,6 @@
 import {
+  SiAndroid,
+  SiApple,
   SiCss3,
   SiDart,
   SiFigma,
@@ -30,6 +32,8 @@ import {
   LuPhoneCall,
   LuPrinter,
   LuQrCode,
+  LuTv,
+  LuWifi,
   LuWorkflow,
 } from "react-icons/lu";
 
@@ -44,6 +48,8 @@ const ICON_MAP = {
   Kotlin: SiKotlin,
   Java: FaJava,
   Swift: SiSwift,
+  Android: SiAndroid,
+  iOS: SiApple,
   Riverpod: LuWorkflow,
   Bloc: LuBoxes,
   GetX: LuLayers,
@@ -60,6 +66,8 @@ const ICON_MAP = {
   TelecomManager: LuPhoneCall,
   Geolocation: LuLocateFixed,
   Printing: LuPrinter,
+  "Local Network": LuWifi,
+  TV: LuTv,
   Figma: SiFigma,
   Git: SiGit,
   GitHub: SiGithub,

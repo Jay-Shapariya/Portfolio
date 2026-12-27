@@ -476,14 +476,22 @@ export default function Apps({ reducedMotion = false }) {
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setDetailSlot(activeSlot)}
-                    className={`pressable mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border bg-transparent px-4 text-sm font-semibold ${readMoreClass}`}
-                  >
-                    <LuBookOpen className="h-4 w-4" aria-hidden="true" />
-                    <span>Read more</span>
-                  </button>
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setDetailSlot(activeSlot)}
+                      className={`pressable inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border bg-transparent px-4 text-sm font-semibold ${readMoreClass}`}
+                    >
+                      <LuBookOpen className="h-4 w-4" aria-hidden="true" />
+                      <span>Read more</span>
+                    </button>
+                    <a
+                      href="#all-apps"
+                      className={`pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] px-3 text-sm font-medium underline underline-offset-4 ${mutedText}`}
+                    >
+                      <span>View all apps</span>
+                    </a>
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>

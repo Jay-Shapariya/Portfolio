@@ -7,17 +7,19 @@
 @tailwind utilities;
 
 :root {
-  --studio: #2436e8;
-  --ink: #0c1030;
-  --porcelain: #eef1f8;
+  --studio: #1c2de0;
+  --obsidian: #060a1d;
+  --ink: #080d24;
+  --porcelain: #f1f4fa;
   --white: #ffffff;
+  --cyan: #00e5ff;
   --success: #3ddc84;
   --bounds: #ff3d7f;
 
   --surface-bg: var(--studio);
   --surface-fg: var(--white);
   --surface-muted: rgba(255, 255, 255, 0.78);
-  --surface-border: rgba(255, 255, 255, 0.22);
+  --surface-border: rgba(255, 255, 255, 0.18);
 
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-press: 120ms;
@@ -26,7 +28,7 @@
 
   --radius-btn: 14px;
   --radius-sheet: 28px;
-  --grid-max: 1240px;
+  --grid-max: 1280px;
 
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque",
     system-ui, sans-serif;
@@ -38,7 +40,7 @@
 
 @layer base {
   html {
-    background-color: var(--porcelain);
+    background-color: var(--obsidian);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -56,7 +58,7 @@
     min-height: 100svh;
     font-size: 1.0625rem;
     line-height: 1.6;
-    background-color: var(--porcelain);
+    background-color: var(--obsidian);
     color: var(--ink);
     overflow-x: clip;
   }
@@ -70,7 +72,7 @@
   }
 
   p {
-    max-width: 62ch;
+    max-width: 66ch;
   }
 
   code,
@@ -105,25 +107,26 @@
 
 .display-hero {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-size: clamp(3.3rem, 8.8vw, 7.8rem);
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
 }
 
 .display-section {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.85rem);
   font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 
 .pressable {
   transition: transform var(--dur-press) var(--ease-studio),
     background-color var(--dur-ui) var(--ease-studio),
     color var(--dur-ui) var(--ease-studio),
-    border-color var(--dur-ui) var(--ease-studio);
+    border-color var(--dur-ui) var(--ease-studio),
+    box-shadow var(--dur-ui) var(--ease-studio);
 }
 
 .pressable:active {
@@ -137,20 +140,46 @@
   padding-inline: clamp(16px, 4vw, 32px);
 }
 
-/* Hidden developer mode bounds */
-html.dev-mode section,
-html.dev-mode header,
-html.dev-mode footer,
-html.dev-mode nav,
-html.dev-mode main > *,
-html.dev-mode [data-bound] {
-  outline: 1px dashed var(--bounds) !important;
-  outline-offset: -1px;
+/* Precision architectural grid texture for dark 3D sections */
+.studio-grid-dark {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+}
+
+.studio-grid-light {
+  background-image: linear-gradient(
+      to right,
+      rgba(8, 13, 36, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(8, 13, 36, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+}
+
+/* Subtle glass panel tokens */
+.glass-dark {
+  background: rgba(14, 21, 52, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 @media (max-width: 767px) {
   html {
-    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 }
 

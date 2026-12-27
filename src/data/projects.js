@@ -333,27 +333,6 @@ export const apps = [
     screens: [],
   },
   {
-    id: "infix",
-    slug: "infix",
-    title: "Infix - LMS App",
-    deviceType: "phone",
-    banner: "/image/infix.webp",
-    bannerWidth: 1280,
-    bannerHeight: 714,
-    accent: "#0369A1",
-    description:
-      "Infix is an innovative school management system designed to streamline educational operations, enhance communication between stakeholders, and provide a seamless experience for students, teachers, parents, and administrators. Built with Flutter for the front end and Firebase for the backend, Infix offers a user-friendly interface and secure authentication managed via Firebase. The project consists of four modules: Student, Teacher, Parent, and Admin, each tailored to meet the specific needs of its users. Key features include attendance tracking, assignment management, real-time notifications, and performance analytics, all aimed at fostering an efficient and collaborative learning environment.",
-    techStack: ["Flutter", "Firebase"],
-    links: [
-      {
-        label: "Live Demo",
-        kind: "demo",
-        url: "https://drive.google.com/file/d/1I2UroLQ36dF2nqGd-iOtcCzzxKd_fGAK/view?usp=sharing",
-      },
-    ],
-    screens: [],
-  },
-  {
     id: "healthoholic",
     slug: "healthoholic",
     title: "HealthoHolic",
@@ -480,7 +459,6 @@ export const allAppsIds = [
   "wetrain-ae",
   "hrms",
   "sampark-setu",
-  "infix",
   "healthoholic",
 ];
 

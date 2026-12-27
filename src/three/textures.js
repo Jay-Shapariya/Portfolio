@@ -4,6 +4,11 @@ const DISPLAY_FONT =
   '"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
 const BODY_FONT =
   '"Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif';
+const MONO_FONT =
+  '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace';
+
+const W = 640;
+const H = 1344;
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -15,7 +20,7 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function makeCanvas(w = 512, h = 1080) {
+function makeCanvas(w = W, h = H) {
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -25,19 +30,25 @@ function makeCanvas(w = 512, h = 1080) {
 function toTexture(canvas) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   tex.needsUpdate = true;
   return tex;
 }
 
 function drawBackground(ctx, w, h) {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#1826B8";
+
+  // Rich cobalt-obsidian studio backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#101C7E");
+  bg.addColorStop(0.55, "#192AD4");
+  bg.addColorStop(1, "#0B1142");
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle architectural studio grid on the Scaffold base layer.
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-  ctx.lineWidth = 2;
+  // Precision blueprint grid
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.075)";
+  ctx.lineWidth = 1.5;
   const step = 64;
   for (let x = step; x < w; x += step) {
     ctx.beginPath();
@@ -52,49 +63,94 @@ function drawBackground(ctx, w, h) {
     ctx.stroke();
   }
 
-  // Soft floor highlight pool.
-  const grad = ctx.createRadialGradient(w * 0.5, h * 0.46, 20, w * 0.5, h * 0.46, 360);
-  grad.addColorStop(0, "rgba(120, 140, 255, 0.25)");
-  grad.addColorStop(1, "rgba(24, 38, 184, 0)");
-  ctx.fillStyle = grad;
+  // Luminous radial studio halo
+  const halo = ctx.createRadialGradient(w * 0.5, h * 0.42, 30, w * 0.5, h * 0.42, 460);
+  halo.addColorStop(0, "rgba(0, 229, 255, 0.24)");
+  halo.addColorStop(0.5, "rgba(74, 91, 255, 0.16)");
+  halo.addColorStop(1, "rgba(11, 17, 66, 0)");
+  ctx.fillStyle = halo;
   ctx.fillRect(0, 0, w, h);
 
-  // Minimal status bar clock + home indicator.
-  ctx.fillStyle = "rgba(255,255,255,0.85)";
-  ctx.font = `600 22px ${BODY_FONT}`;
-  ctx.fillText("9:41", 40, 62);
+  // Crisp status bar
+  ctx.fillStyle = "rgba(255,255,255,0.9)";
+  ctx.font = `600 26px ${BODY_FONT}`;
+  ctx.fillText("9:41", 52, 74);
 
-  roundRect(ctx, w / 2 - 80, h - 42, 160, 10, 5);
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
+  // Signal bars + battery pill on top right
+  ctx.fillStyle = "rgba(255,255,255,0.88)";
+  for (let i = 0; i < 4; i += 1) {
+    const bh = 8 + i * 5;
+    roundRect(ctx, w - 146 + i * 11, 74 - bh, 7, bh, 2);
+    ctx.fill();
+  }
+  roundRect(ctx, w - 92, 54, 42, 22, 6);
+  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  roundRect(ctx, w - 87, 59, 28, 12, 3);
+  ctx.fillStyle = "#3DDC84";
+  ctx.fill();
+
+  // Bottom home gesture bar
+  roundRect(ctx, w / 2 - 102, h - 46, 204, 11, 6);
+  ctx.fillStyle = "rgba(255,255,255,0.62)";
   ctx.fill();
 }
 
 function drawAppBar(ctx, w, h) {
   ctx.clearRect(0, 0, w, h);
-  roundRect(ctx, 28, 110, w - 56, 98, 26);
-  ctx.fillStyle = "#0C1030";
+  roundRect(ctx, 34, 134, w - 68, 116, 30);
+  ctx.fillStyle = "rgba(8, 12, 36, 0.94)";
   ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
 
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 32px ${DISPLAY_FONT}`;
-  ctx.fillText("Jay Shapariya", 60, 170);
+  ctx.font = `700 38px ${DISPLAY_FONT}`;
+  ctx.fillText("Jay Shapariya", 72, 204);
 
-  // Android green active indicator dot.
+  // Live green availability pill
+  roundRect(ctx, w - 178, 168, 108, 48, 24);
+  ctx.fillStyle = "rgba(61, 220, 132, 0.16)";
+  ctx.fill();
   ctx.beginPath();
-  ctx.arc(w - 68, 159, 10, 0, Math.PI * 2);
+  ctx.arc(w - 150, 192, 8, 0, Math.PI * 2);
   ctx.fillStyle = "#3DDC84";
   ctx.fill();
+  ctx.fillStyle = "#3DDC84";
+  ctx.font = `600 22px ${MONO_FONT}`;
+  ctx.fillText("LIVE", w - 134, 200);
 }
 
 function drawProfile(ctx, w, h, portraitImg) {
   ctx.clearRect(0, 0, w, h);
-  roundRect(ctx, 28, 240, w - 56, 210, 32);
+
+  // Soft depth drop shadow
+  ctx.save();
+  ctx.shadowColor = "rgba(5, 8, 22, 0.45)";
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 12;
+  roundRect(ctx, 34, 286, w - 68, 266, 38);
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
+  ctx.restore();
 
-  const cx = 122;
-  const cy = 345;
-  const r = 64;
+  // Thin cobalt border ring on card
+  roundRect(ctx, 34, 286, w - 68, 266, 38);
+  ctx.strokeStyle = "rgba(36, 54, 232, 0.14)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  const cx = 152;
+  const cy = 418;
+  const r = 82;
+
+  // Cobalt ring halo
+  ctx.beginPath();
+  ctx.arc(cx, cy, r + 7, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(36, 54, 232, 0.15)";
+  ctx.fill();
 
   ctx.save();
   ctx.beginPath();
@@ -103,77 +159,113 @@ function drawProfile(ctx, w, h, portraitImg) {
   ctx.clip();
 
   if (portraitImg && portraitImg.complete && portraitImg.naturalWidth > 0) {
-    const iw = portraitImg.naturalWidth;
-    const ih = portraitImg.naturalHeight;
-    const side = iw * 0.54;
-    const sx = (iw - side) * 0.5;
-    const sy = ih * 0.19;
-    ctx.drawImage(portraitImg, sx, sy, side, side, cx - r, cy - r, r * 2, r * 2);
+    ctx.drawImage(portraitImg, cx - r, cy - r, r * 2, r * 2);
   } else {
     ctx.fillStyle = "#2436E8";
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = `700 44px ${DISPLAY_FONT}`;
+    ctx.font = `700 56px ${DISPLAY_FONT}`;
     ctx.textAlign = "center";
-    ctx.fillText("JS", cx, cy + 16);
+    ctx.fillText("JS", cx, cy + 20);
     ctx.textAlign = "start";
   }
   ctx.restore();
 
-  ctx.fillStyle = "#0C1030";
-  ctx.font = `700 32px ${DISPLAY_FONT}`;
-  ctx.fillText("Jay Shapariya", 206, 336);
+  ctx.fillStyle = "#080D24";
+  ctx.font = `700 40px ${DISPLAY_FONT}`;
+  ctx.fillText("Jay Shapariya", 260, 388);
 
-  ctx.fillStyle = "#4A5178";
-  ctx.font = `500 22px ${BODY_FONT}`;
-  ctx.fillText("Mobile app developer", 206, 372);
-  ctx.fillText("Ahmedabad", 206, 402);
+  ctx.fillStyle = "#3B436E";
+  ctx.font = `500 25px ${BODY_FONT}`;
+  ctx.fillText("Mobile App Developer", 260, 428);
+
+  // Two crisp metadata chips
+  roundRect(ctx, 260, 456, 134, 48, 16);
+  ctx.fillStyle = "#EEF1FF";
+  ctx.fill();
+  ctx.fillStyle = "#2436E8";
+  ctx.font = `700 22px ${MONO_FONT}`;
+  ctx.fillText("3+ YRS", 282, 488);
+
+  roundRect(ctx, 408, 456, 164, 48, 16);
+  ctx.fillStyle = "#080D24";
+  ctx.fill();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `600 21px ${BODY_FONT}`;
+  ctx.fillText("Ahmedabad", 430, 488);
 }
 
 function drawList(ctx, w, h) {
   ctx.clearRect(0, 0, w, h);
   const items = [
-    { name: "Flutter", sub: "Cross-platform UI", color: "#2436E8" },
-    { name: "React Native", sub: "Android & iOS", color: "#0C1030" },
-    { name: "Android", sub: "Kotlin & Java", color: "#3DDC84" },
+    { name: "Flutter", sub: "Phone · Tablet · Android TV", color: "#3B82F6", badge: "DART" },
+    { name: "React Native", sub: "Cross-platform iOS & Android", color: "#00E5FF", badge: "JS" },
+    { name: "Native Android", sub: "Kotlin · Java · Telecom APIs", color: "#3DDC84", badge: "SDK" },
   ];
 
   items.forEach((item, i) => {
-    const y = 486 + i * 124;
-    roundRect(ctx, 28, y, w - 56, 102, 26);
-    ctx.fillStyle = "#EEF1F8";
+    const y = 598 + i * 156;
+    ctx.save();
+    ctx.shadowColor = "rgba(5, 8, 22, 0.32)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 8;
+    roundRect(ctx, 34, y, w - 68, 130, 30);
+    ctx.fillStyle = "#F2F4FC";
     ctx.fill();
+    ctx.restore();
 
-    ctx.beginPath();
-    ctx.arc(72, y + 51, 14, 0, Math.PI * 2);
+    // Accent bar on left edge
+    roundRect(ctx, 56, y + 32, 12, 66, 6);
     ctx.fillStyle = item.color;
     ctx.fill();
 
-    ctx.fillStyle = "#0C1030";
-    ctx.font = `700 28px ${DISPLAY_FONT}`;
-    ctx.fillText(item.name, 106, y + 48);
+    ctx.fillStyle = "#080D24";
+    ctx.font = `700 34px ${DISPLAY_FONT}`;
+    ctx.fillText(item.name, 90, y + 58);
 
-    ctx.fillStyle = "#4A5178";
-    ctx.font = `500 20px ${BODY_FONT}`;
-    ctx.fillText(item.sub, 106, y + 78);
+    ctx.fillStyle = "#4A527A";
+    ctx.font = `500 23px ${BODY_FONT}`;
+    ctx.fillText(item.sub, 90, y + 96);
+
+    roundRect(ctx, w - 148, y + 40, 88, 48, 16);
+    ctx.fillStyle = "rgba(12, 16, 48, 0.08)";
+    ctx.fill();
+    ctx.fillStyle = "#0C1030";
+    ctx.font = `700 19px ${MONO_FONT}`;
+    ctx.textAlign = "center";
+    ctx.fillText(item.badge, w - 104, y + 71);
+    ctx.textAlign = "start";
   });
 }
 
 function drawButton(ctx, w, h) {
   ctx.clearRect(0, 0, w, h);
-  const bw = 200;
-  const bh = 78;
-  const bx = w - bw - 34;
-  const by = h - bh - 76;
+  const bw = 276;
+  const bh = 98;
+  const bx = w - bw - 38;
+  const by = h - bh - 92;
 
-  roundRect(ctx, bx, by, bw, bh, 24);
-  ctx.fillStyle = "#FF3D7F";
+  ctx.save();
+  ctx.shadowColor = "rgba(255, 61, 127, 0.55)";
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetY = 10;
+  const grad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+  grad.addColorStop(0, "#FF3D7F");
+  grad.addColorStop(1, "#7C3AED");
+  roundRect(ctx, bx, by, bw, bh, 30);
+  ctx.fillStyle = grad;
   ctx.fill();
+  ctx.restore();
+
+  roundRect(ctx, bx, by, bw, bh, 30);
+  ctx.strokeStyle = "rgba(255,255,255,0.35)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
 
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 28px ${DISPLAY_FONT}`;
+  ctx.font = `700 34px ${DISPLAY_FONT}`;
   ctx.textAlign = "center";
-  ctx.fillText("Hire me", bx + bw / 2, by + 49);
+  ctx.fillText("Hire me  →", bx + bw / 2, by + 61);
   ctx.textAlign = "start";
 }
 
@@ -190,9 +282,9 @@ export function createHeroLayerTextures(portraitImg = null) {
   const textures = {};
 
   for (const [id, drawFn] of entries) {
-    const canvas = makeCanvas(512, 1080);
+    const canvas = makeCanvas(W, H);
     const ctx = canvas.getContext("2d");
-    drawFn(ctx, 512, 1080, portraitImg);
+    drawFn(ctx, W, H, portraitImg);
     canvases[id] = { canvas, ctx, drawFn };
     textures[id] = toTexture(canvas);
   }
@@ -201,7 +293,7 @@ export function createHeroLayerTextures(portraitImg = null) {
     textures,
     redraw(nextPortrait = portraitImg) {
       for (const [id, entry] of Object.entries(canvases)) {
-        entry.drawFn(entry.ctx, 512, 1080, nextPortrait);
+        entry.drawFn(entry.ctx, W, H, nextPortrait);
         textures[id].needsUpdate = true;
       }
     },
@@ -211,41 +303,66 @@ export function createHeroLayerTextures(portraitImg = null) {
   };
 }
 
-export function createContactScreenTexture(draft = {}) {
-  const canvas = makeCanvas(512, 1080);
+export function createContactScreenTexture(draft = {}, avatarImg = null) {
+  const canvas = makeCanvas(W, H);
   const ctx = canvas.getContext("2d");
 
   const draw = (state = {}) => {
-    const w = 512;
-    const h = 1080;
+    const w = W;
+    const h = H;
     ctx.clearRect(0, 0, w, h);
 
-    // Base chat background.
-    ctx.fillStyle = "#EEF1F8";
+    // Light porcelain chat backdrop
+    ctx.fillStyle = "#F2F4FA";
     ctx.fillRect(0, 0, w, h);
 
-    // App bar.
-    ctx.fillStyle = "#0C1030";
-    ctx.fillRect(0, 0, w, 170);
+    // Top chat appbar
+    const barGrad = ctx.createLinearGradient(0, 0, w, 210);
+    barGrad.addColorStop(0, "#080D24");
+    barGrad.addColorStop(1, "#14205B");
+    ctx.fillStyle = barGrad;
+    ctx.fillRect(0, 0, w, 210);
+
+    // Avatar inside chat header
+    const ax = 76;
+    const ay = 132;
+    const ar = 38;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    if (avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0) {
+      ctx.drawImage(avatarImg, ax - ar, ay - ar, ar * 2, ar * 2);
+    } else {
+      ctx.fillStyle = "#2436E8";
+      ctx.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
+    }
+    ctx.restore();
 
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = `700 30px ${DISPLAY_FONT}`;
-    ctx.fillText("Jay Shapariya", 40, 114);
+    ctx.font = `700 34px ${DISPLAY_FONT}`;
+    ctx.fillText("Jay Shapariya", 132, 128);
 
     ctx.fillStyle = "#3DDC84";
-    ctx.font = `500 20px ${BODY_FONT}`;
-    ctx.fillText("Replies by email", 40, 146);
+    ctx.font = `500 22px ${BODY_FONT}`;
+    ctx.fillText("● Replies directly by email", 132, 162);
 
-    // Incoming intro bubble.
-    roundRect(ctx, 28, 214, 390, 130, 26);
+    // Incoming welcome bubble
+    ctx.save();
+    ctx.shadowColor = "rgba(8, 13, 36, 0.08)";
+    ctx.shadowBlur = 16;
+    roundRect(ctx, 34, 258, 492, 156, 30);
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
-    ctx.fillStyle = "#0C1030";
-    ctx.font = `500 22px ${BODY_FONT}`;
-    ctx.fillText("Hi, tell me about your app or", 52, 268);
-    ctx.fillText("role and I will reply directly.", 52, 302);
+    ctx.restore();
 
-    // Visitor typed message bubble.
+    ctx.fillStyle = "#080D24";
+    ctx.font = `500 26px ${BODY_FONT}`;
+    ctx.fillText("Hey! Tell me about your mobile", 64, 322);
+    ctx.fillText("app, product idea, or open role.", 64, 362);
+
+    // User message bubble
     const msg = (state.message || "").trim();
     const subject = (state.subject || "").trim();
     if (msg || subject) {
@@ -258,56 +375,79 @@ export function createContactScreenTexture(draft = {}) {
         if (test.length > 26 && current) {
           lines.push(current);
           current = word;
-          if (lines.length === 8) break;
+          if (lines.length === 9) break;
         } else {
           current = test;
         }
       }
-      if (current && lines.length < 9) lines.push(current);
+      if (current && lines.length < 10) lines.push(current);
 
-      const bubbleH = 52 + (subject ? 36 : 0) + lines.length * 32;
-      const by = 382;
-      roundRect(ctx, 68, by, w - 96, bubbleH, 26);
-      ctx.fillStyle = "#2436E8";
+      const bubbleH = 66 + (subject ? 44 : 0) + lines.length * 38;
+      const by = 454;
+      const msgGrad = ctx.createLinearGradient(86, by, w - 34, by + bubbleH);
+      msgGrad.addColorStop(0, "#2436E8");
+      msgGrad.addColorStop(1, "#4F46E5");
+      roundRect(ctx, 86, by, w - 120, bubbleH, 30);
+      ctx.fillStyle = msgGrad;
       ctx.fill();
 
-      let ty = by + 40;
+      let ty = by + 50;
       if (subject) {
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        ctx.font = `700 20px ${BODY_FONT}`;
-        ctx.fillText(subject.slice(0, 28), 94, ty);
-        ty += 34;
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.font = `700 23px ${BODY_FONT}`;
+        ctx.fillText(subject.slice(0, 28), 118, ty);
+        ty += 42;
       }
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = `500 22px ${BODY_FONT}`;
+      ctx.font = `500 26px ${BODY_FONT}`;
       lines.forEach((line) => {
-        ctx.fillText(line, 94, ty);
-        ty += 32;
+        ctx.fillText(line, 118, ty);
+        ty += 38;
       });
+    } else {
+      // Subtle animated-look placeholder bubble prompt
+      roundRect(ctx, 290, 456, 316, 86, 26);
+      ctx.fillStyle = "rgba(36, 54, 232, 0.1)";
+      ctx.fill();
+      ctx.fillStyle = "#2436E8";
+      ctx.font = `600 23px ${BODY_FONT}`;
+      ctx.fillText("Your draft appears here…", 322, 507);
     }
 
-    // Success push notification banner.
+    // Success notification banner
     if (state.status === "success") {
-      roundRect(ctx, 24, 190, w - 48, 108, 24);
+      roundRect(ctx, 30, 236, w - 60, 134, 28);
       ctx.fillStyle = "#3DDC84";
       ctx.fill();
-      ctx.fillStyle = "#0C1030";
-      ctx.font = `700 22px ${BODY_FONT}`;
-      ctx.fillText("Message sent.", 52, 238);
-      ctx.font = `500 20px ${BODY_FONT}`;
-      ctx.fillText("Jay will get back to you.", 52, 270);
+      ctx.fillStyle = "#080D24";
+      ctx.font = `700 28px ${DISPLAY_FONT}`;
+      ctx.fillText("✓ Message delivered", 64, 296);
+      ctx.font = `500 24px ${BODY_FONT}`;
+      ctx.fillText("Jay will get back to you soon.", 64, 336);
     }
 
-    // Footer bar.
+    // Bottom composer preview bar
     ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, h - 108, w, 108);
-    ctx.fillStyle = "rgba(12,16,48,0.58)";
-    ctx.font = `500 20px ${BODY_FONT}`;
+    ctx.fillRect(0, h - 134, w, 134);
+    ctx.strokeStyle = "rgba(12,16,48,0.08)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, h - 134);
+    ctx.lineTo(w, h - 134);
+    ctx.stroke();
+
+    roundRect(ctx, 32, h - 102, w - 64, 68, 34);
+    ctx.fillStyle = "#EEF1F8";
+    ctx.fill();
+    ctx.fillStyle = "rgba(12,16,48,0.65)";
+    ctx.font = `500 23px ${BODY_FONT}`;
     ctx.fillText(
-      state.name ? `Drafting as ${state.name.slice(0, 24)}` : "Live preview updates as you type",
-      36,
-      h - 50
+      state.name
+        ? `Drafting as ${state.name.slice(0, 24)}`
+        : "Type on the left to preview live",
+      60,
+      h - 60
     );
   };
 
@@ -316,7 +456,8 @@ export function createContactScreenTexture(draft = {}) {
 
   return {
     texture,
-    update(nextState) {
+    update(nextState, nextAvatar) {
+      if (nextAvatar) avatarImg = nextAvatar;
       draw(nextState);
       texture.needsUpdate = true;
     },

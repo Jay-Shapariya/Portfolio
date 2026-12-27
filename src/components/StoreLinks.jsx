@@ -2,11 +2,11 @@ import { SiApple, SiGithub, SiGoogleplay } from "react-icons/si";
 import { LuExternalLink, LuUsers } from "react-icons/lu";
 import { trackEvent } from "../hooks/useAnalytics";
 
-function GooglePlayLogo() {
+function GooglePlayLogo({ compact }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0"
+      className={compact ? "h-4 w-4 shrink-0" : "h-5 w-5 shrink-0"}
       aria-hidden="true"
     >
       <path
@@ -29,11 +29,11 @@ function GooglePlayLogo() {
   );
 }
 
-function FigmaLogo() {
+function FigmaLogo({ compact }) {
   return (
     <svg
       viewBox="0 0 38 57"
-      className="h-5 w-5 shrink-0"
+      className={compact ? "h-4 w-4 shrink-0" : "h-5 w-5 shrink-0"}
       aria-hidden="true"
     >
       <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
@@ -58,16 +58,17 @@ function isIconOnlyKind(kind) {
   return kind === "play" || kind === "app" || kind === "code" || kind === "figma";
 }
 
-function renderLogo(kind) {
+function renderLogo(kind, compact) {
+  const iconCls = compact ? "h-4 w-4 shrink-0" : "h-5 w-5 shrink-0";
   switch (kind) {
     case "play":
-      return <GooglePlayLogo />;
+      return <GooglePlayLogo compact={compact} />;
     case "app":
-      return <SiApple className="h-5 w-5 shrink-0 text-[#0C1030]" aria-hidden="true" />;
+      return <SiApple className={`${iconCls} text-[#080D24]`} aria-hidden="true" />;
     case "code":
-      return <SiGithub className="h-5 w-5 shrink-0 text-[#0C1030]" aria-hidden="true" />;
+      return <SiGithub className={`${iconCls} text-[#080D24]`} aria-hidden="true" />;
     case "figma":
-      return <FigmaLogo />;
+      return <FigmaLogo compact={compact} />;
     case "testing":
       return <SiGoogleplay className="h-4 w-4 shrink-0" aria-hidden="true" />;
     case "group":
@@ -82,29 +83,30 @@ export default function StoreLinks({
   links,
   tone = "dark",
   prefix,
+  compact = false,
   className = "",
 }) {
   const isLight = tone === "light";
 
   const logoButtonClass = isLight
-    ? "bg-white text-[#0C1030] border-white/80 hover:bg-[#EEF1F8]"
-    : "bg-white text-[#0C1030] border-[#0C1030]/20 hover:border-[#0C1030]";
+    ? "bg-white text-[#080D24] border-white/80 hover:bg-[#F1F4FA] shadow-sm"
+    : "bg-[#F1F4FA] text-[#080D24] border-[#080D24]/15 hover:border-[#1C2DE0] hover:bg-white";
 
   const textButtonPrimary = isLight
-    ? "bg-white text-[#0C1030] border-white/80 hover:bg-[#EEF1F8]"
-    : "bg-[#0C1030] text-white border-[#0C1030] hover:bg-[#1a2052]";
+    ? "bg-white text-[#080D24] border-white/80 hover:bg-[#F1F4FA]"
+    : "bg-[#080D24] text-white border-[#080D24] hover:bg-[#1a2252]";
 
   const textButtonSecondary = isLight
     ? "bg-white/10 text-white border-white/35 hover:bg-white/20"
-    : "bg-transparent text-[#0C1030] border-[#0C1030]/35 hover:bg-[#0C1030]/10";
+    : "bg-transparent text-[#080D24] border-[#080D24]/30 hover:bg-[#080D24]/8";
 
   const groupClass = prefix
     ? `inline-flex items-center gap-2 rounded-[16px] border px-2.5 py-1.5 ${
         isLight
-          ? "border-white/25 bg-white/10 text-white"
-          : "border-[#0C1030]/15 bg-white/50 text-[#0C1030]"
+          ? "border-white/25 bg-white/10 text-white backdrop-blur-md"
+          : "border-[#080D24]/15 bg-white/60 text-[#080D24]"
       }`
-    : "flex flex-wrap items-center gap-2.5";
+    : "flex flex-wrap items-center gap-2";
 
   return (
     <div className={`${groupClass} ${className}`}>
@@ -116,7 +118,7 @@ export default function StoreLinks({
 
       <div className="flex flex-wrap items-center gap-2">
         {links.map((link, index) => {
-          const iconOnly = isIconOnlyKind(link.kind);
+          const iconOnly = isIconOnlyKind(link.kind) || compact;
           const accessibleLabel = `${projectTitle} — ${link.label}`;
 
           return (
@@ -136,13 +138,15 @@ export default function StoreLinks({
               }
               className={
                 iconOnly
-                  ? `pressable inline-flex h-12 w-12 items-center justify-center rounded-[14px] border no-underline ${logoButtonClass}`
+                  ? `pressable inline-flex ${
+                      compact ? "h-10 w-10 rounded-[11px]" : "h-12 w-12 rounded-[14px]"
+                    } items-center justify-center border no-underline ${logoButtonClass}`
                   : `pressable inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border px-4 py-2 text-sm font-semibold no-underline ${
                       index === 0 ? textButtonPrimary : textButtonSecondary
                     }`
               }
             >
-              {renderLogo(link.kind)}
+              {renderLogo(link.kind, compact)}
               {iconOnly ? (
                 <span className="sr-only">{accessibleLabel}</span>
               ) : (

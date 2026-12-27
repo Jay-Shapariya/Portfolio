@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import * as THREE from "three";
 import { easing } from "maath";
 import Device from "./Device";
 import {
   DEVICE_SPECS,
-  createRoundedOutlineGeometry,
+  createRoundedRingGeometry,
   createScreenGeometry,
   getScreenFrontZ,
 } from "./geometry";
@@ -12,43 +13,60 @@ import { createHeroLayerTextures } from "./textures";
 import { heroLayers, profile } from "../data/profile";
 import { sceneState } from "../store/scene";
 
-const BASE_ROT_X = 0.15;
-const BASE_ROT_Y = -0.5;
-const LAYER_GAP = 0.35;
-const IDLE_AMP = (2 * Math.PI) / 180; // ±2°
-const CURSOR_AMP = (8 * Math.PI) / 180; // ±8°
+const BASE_ROT_X = 0.14;
+const BASE_ROT_Y = -0.46;
+const LAYER_GAP = 0.34;
+const IDLE_AMP = (2.4 * Math.PI) / 180;
+const CURSOR_AMP = (9 * Math.PI) / 180;
 
 export default function ExplodedLayers({
   selectedLayerId,
   onSelectLayer,
   onLayerTap,
   onProgress,
-  wireframe = false,
 }) {
   const rootRef = useRef(null);
   const layerRefs = useRef([]);
   const flashRef = useRef(null);
+  const railGeoRef = useRef(null);
   const enterStartRef = useRef(null);
   const [hoveredId, setHoveredId] = useState(null);
   const { viewport, size } = useThree();
 
-  const { layerGeo, outlineGeo, frontZ, texBundle } = useMemo(() => {
-    const spec = DEVICE_SPECS.phone;
-    const w = spec.width - spec.inset * 2;
-    const h = spec.height - spec.inset * 2;
-    const r = Math.max(0.02, spec.corner - spec.inset);
-    return {
-      layerGeo: createScreenGeometry("phone"),
-      outlineGeo: createRoundedOutlineGeometry(
-        w + 0.012,
-        h + 0.012,
-        r + 0.006,
-        0.004
-      ),
-      frontZ: getScreenFrontZ("phone"),
-      texBundle: createHeroLayerTextures(null),
-    };
-  }, []);
+  const { layerGeo, highlightRingGeo, frontZ, texBundle, railGeo, cornerOffsets } =
+    useMemo(() => {
+      const spec = DEVICE_SPECS.phone;
+      const w = spec.width - spec.inset * 2;
+      const h = spec.height - spec.inset * 2;
+      const r = Math.max(0.02, spec.corner - spec.inset);
+      const cw = w * 0.44;
+      const ch = h * 0.46;
+      const offsets = [
+        [-cw, ch],
+        [cw, ch],
+        [-cw, -ch],
+        [cw, -ch],
+      ];
+
+      // 4 thin dashed-style laser guide rails connecting chassis corners to top layer
+      const pts = [];
+      for (const [cx, cy] of offsets) {
+        pts.push(new THREE.Vector3(cx, cy, 0));
+        pts.push(new THREE.Vector3(cx, cy, 1));
+      }
+      const lineG = new THREE.BufferGeometry().setFromPoints(pts);
+
+      return {
+        layerGeo: createScreenGeometry("phone"),
+        highlightRingGeo: createRoundedRingGeometry(w, h, r, 0.014, 0.01),
+        frontZ: getScreenFrontZ("phone"),
+        texBundle: createHeroLayerTextures(null),
+        railGeo: lineG,
+        cornerOffsets: offsets,
+      };
+    }, []);
+
+  railGeoRef.current = railGeo;
 
   useEffect(() => {
     let active = true;
@@ -60,7 +78,7 @@ export default function ExplodedLayers({
         onProgress?.(90);
       }
     };
-    img.src = profile.portrait;
+    img.src = profile.avatar || profile.portrait;
     onProgress?.(55);
 
     if (document.fonts?.ready) {
@@ -77,10 +95,11 @@ export default function ExplodedLayers({
     return () => {
       active = false;
       layerGeo.dispose();
-      outlineGeo.dispose();
+      highlightRingGeo.dispose();
+      railGeo.dispose();
       texBundle.dispose();
     };
-  }, [layerGeo, outlineGeo, texBundle, onProgress]);
+  }, [layerGeo, highlightRingGeo, railGeo, texBundle, onProgress]);
 
   useEffect(() => {
     document.body.style.cursor =
@@ -102,7 +121,6 @@ export default function ExplodedLayers({
     const inAssemble = sceneState.section === "assemble";
     const assembleT = inAssemble ? sceneState.assembleProgress : 0;
 
-    // Select active DOM anchor slot (Hero right column vs Assemble left column).
     const slot = inAssemble
       ? sceneState.assembleSlotRect
       : sceneState.heroSlotRect;
@@ -115,34 +133,39 @@ export default function ExplodedLayers({
       const nx = (cxPx / size.width - 0.5) * viewport.width;
       const ny = -(cyPx / size.height - 0.5) * viewport.height;
 
-      const boundW = inAssemble ? 1.55 : 2.35;
-      const boundH = inAssemble ? 2.55 : 2.95;
+      const boundW = inAssemble ? 1.5 : 2.3;
+      const boundH = inAssemble ? 2.45 : 2.85;
       const targetScale = Math.min(
-        0.92,
-        Math.max(0.42, Math.min(slotWorldW / boundW, slotWorldH / boundH))
+        0.98,
+        Math.max(0.45, Math.min(slotWorldW / boundW, slotWorldH / boundH))
       );
 
-      // Compensate for exploded forward Z (+1.4 * explode) and y-rotation (-0.5 rad) so fan stays centered.
-      const centerZ = -sceneState.explode * 0.65 * targetScale;
-      const centerX = sceneState.explode * 0.34 * targetScale;
+      const centerZ = -sceneState.explode * 0.58 * targetScale;
+      const centerX = sceneState.explode * 0.3 * targetScale;
 
-      easing.damp3(group.position, [nx + centerX, ny, centerZ], 0.18, dt);
+      easing.damp3(group.position, [nx + centerX, ny, centerZ], 0.16, dt);
       easing.damp3(
         group.scale,
         [targetScale, targetScale, targetScale],
-        0.18,
+        0.16,
         dt
       );
     }
 
-    // Idle ±2° tilt + cursor follow ±8° (dialed back as phone clicks straight in Assemble).
-    const tiltFactor = inAssemble ? Math.max(0, 1 - assembleT * 1.4) : 1;
-    const idleY = Math.sin(state.clock.elapsedTime * 0.85) * IDLE_AMP * tiltFactor;
+    const tiltFactor = inAssemble ? Math.max(0, 1 - assembleT * 1.45) : 1;
+    const idleY =
+      Math.sin(state.clock.elapsedTime * 0.85) * IDLE_AMP * tiltFactor;
     const idleX =
       Math.cos(state.clock.elapsedTime * 0.65) * IDLE_AMP * 0.6 * tiltFactor;
 
     const baseRx = BASE_ROT_X * (1 - assembleT);
     const baseRy = BASE_ROT_Y * (1 - assembleT);
+
+    // Subtle elastic pull back only when the phone enters Assemble (users can spin 360° in Hero!)
+    if (inAssemble && !sceneState.draggingHero) {
+      sceneState.dragRotationY *= 0.92;
+      sceneState.dragRotationX *= 0.92;
+    }
 
     const targetRotX =
       baseRx +
@@ -153,27 +176,26 @@ export default function ExplodedLayers({
       baseRy +
       idleY +
       sceneState.pointerX * CURSOR_AMP * tiltFactor +
-      sceneState.dragRotationY * tiltFactor;
+      sceneState.dragRotationY;
 
-    easing.dampE(group.rotation, [targetRotX, targetRotY, 0], 0.25, dt);
+    easing.dampE(group.rotation, [targetRotX, targetRotY, 0], 0.22, dt);
 
-    // Explode collapses smoothly from 1 -> 0 during Assemble.
     const explode = sceneState.explode;
     const allowHighlight = !inAssemble || assembleT < 0.25;
 
+    let maxZ = frontZ;
     heroLayers.forEach((layer, idx) => {
       const mesh = layerRefs.current[idx];
       if (!mesh) return;
-      const start = idx * 0.09;
-      const t = Math.max(0, Math.min(1, (elapsed - start) / 0.85));
+      const start = idx * 0.08;
+      const t = Math.max(0, Math.min(1, (elapsed - start) / 0.82));
       const eased = 1 - Math.pow(1 - t, 3);
-      const entranceExtra = (1 - eased) * 1.45;
+      const entranceExtra = (1 - eased) * 1.5;
       const activeLift =
         allowHighlight && (hoveredId === layer.id || selectedLayerId === layer.id)
-          ? 0.14 * explode
+          ? 0.16 * explode
           : 0;
 
-      // Tiny z-separation (0.004) keeps assembled layers cleanly ordered without z-fighting.
       const assembledZ = idx * 0.004;
       const targetZ =
         frontZ +
@@ -181,16 +203,27 @@ export default function ExplodedLayers({
         idx * LAYER_GAP * explode +
         entranceExtra +
         activeLift;
-      easing.damp3(mesh.position, [0, 0, targetZ], 0.2, dt);
+      easing.damp3(mesh.position, [0, 0, targetZ], 0.18, dt);
+      if (targetZ > maxZ) maxZ = targetZ;
     });
 
-    // Hot-reload sweep flash across the assembled screen.
+    // Update laser guide rails span from chassis to outermost layer
+    if (railGeoRef.current) {
+      const posAttr = railGeoRef.current.attributes.position;
+      for (let i = 0; i < cornerOffsets.length; i += 1) {
+        posAttr.setZ(i * 2, frontZ + 0.006);
+        posAttr.setZ(i * 2 + 1, maxZ);
+      }
+      posAttr.needsUpdate = true;
+    }
+
+    // Hot-reload diagonal energy wave sweeping cleanly across the assembled phone screen
     if (flashRef.current) {
       const flash = sceneState.hotReloadFlash;
       if (flash > 0.01) {
         flashRef.current.visible = true;
-        flashRef.current.position.y = -1.1 + flash * 2.2;
-        flashRef.current.material.opacity = Math.sin(flash * Math.PI) * 0.72;
+        flashRef.current.position.y = -1.25 + flash * 2.5;
+        flashRef.current.material.opacity = Math.sin(flash * Math.PI) * 0.8;
       } else {
         flashRef.current.visible = false;
       }
@@ -206,10 +239,21 @@ export default function ExplodedLayers({
       <Device
         variant="phone"
         screenTexture={null}
-        screenColor="#1623B8"
-        wireframe={wireframe}
+        screenColor="#0D1445"
+        bodyColor="#1A224A"
+        frameTint="#5C6AA8"
         showScreen={false}
       />
+
+      {/* Architectural corner alignment guide rails when layers are exploded */}
+      <lineSegments geometry={railGeo}>
+        <lineBasicMaterial
+          color="#00E5FF"
+          transparent
+          opacity={0.28 * Math.max(0, sceneState.explode)}
+          toneMapped={false}
+        />
+      </lineSegments>
 
       {heroLayers.map((layer, idx) => {
         const isHighlighted =
@@ -247,26 +291,27 @@ export default function ExplodedLayers({
                 alphaTest={layer.id === "background" ? 0 : 0.01}
                 toneMapped={false}
                 depthWrite={layer.id === "background"}
-                wireframe={wireframe}
               />
             </mesh>
 
+            {/* Crisp luminous rounded highlight bezel around active layer */}
             {isHighlighted && (
-              <lineLoop geometry={outlineGeo}>
-                <lineBasicMaterial color="#FF3D7F" toneMapped={false} />
-              </lineLoop>
+              <mesh geometry={highlightRingGeo} position={[0, 0, 0.004]}>
+                <meshBasicMaterial
+                  color={layer.id === "button" ? "#00E5FF" : "#FF3D7F"}
+                  transparent
+                  opacity={0.95}
+                  toneMapped={false}
+                />
+              </mesh>
             )}
           </group>
         );
       })}
 
-      {/* Hot-reload flash sweep bar */}
-      <mesh
-        ref={flashRef}
-        visible={false}
-        position={[0, 0, frontZ + 0.04]}
-      >
-        <planeGeometry args={[0.96, 0.32]} />
+      {/* Hot-reload luminous sweep band */}
+      <mesh ref={flashRef} visible={false} position={[0, 0, frontZ + 0.045]}>
+        <planeGeometry args={[0.98, 0.36]} />
         <meshBasicMaterial
           color="#3DDC84"
           transparent

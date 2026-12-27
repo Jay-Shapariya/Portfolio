@@ -118,12 +118,17 @@ export default function Contact({ use3D = false }) {
     <section
       id="contact"
       data-nav-tone="light"
-      className="bg-[#2436E8] py-20 text-white md:py-28"
+      className="relative overflow-hidden py-24 text-white md:py-32"
       style={{
+        backgroundColor: "#0D1768",
         backgroundImage:
-          "radial-gradient(55% 52% at 78% 54%, rgba(74, 91, 255, 0.52) 0%, rgba(36, 54, 232, 0) 72%)",
+          "radial-gradient(56% 54% at 78% 48%, rgba(59, 82, 255, 0.65) 0%, rgba(28, 45, 224, 0.42) 45%, rgba(6, 10, 29, 0.96) 100%), radial-gradient(36% 36% at 15% 20%, rgba(61, 220, 132, 0.14) 0%, rgba(6, 10, 29, 0) 70%)",
       }}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 studio-grid-dark opacity-55"
+      />
       <div className="studio-container relative z-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
         {/* Left: form + direct contact */}
         <div className="lg:col-span-7">
@@ -326,12 +331,12 @@ export default function Contact({ use3D = false }) {
                   <div className="flex items-center justify-between bg-[#0C1030] px-4 py-3 text-white">
                     <div className="flex items-center gap-2.5">
                       <img
-                        src={profile.portrait}
+                        src={profile.avatar || profile.portrait}
                         alt={profile.name}
                         width={32}
                         height={32}
                         loading="lazy"
-                        className="h-8 w-8 rounded-full object-cover object-[50%_22%]"
+                        className="h-8 w-8 rounded-full object-cover"
                       />
                       <div>
                         <div className="text-xs font-semibold leading-tight">

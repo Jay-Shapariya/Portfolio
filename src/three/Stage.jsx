@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PerformanceMonitor, useProgress } from "@react-three/drei";
 import Lights from "./Lights";
+import StudioAtmosphere from "./StudioAtmosphere";
 import ExplodedLayers from "./ExplodedLayers";
 import StackPhone from "./StackPhone";
 import ContactPhone from "./ContactPhone";
+import { stackLayers } from "../data/skills";
 import { sceneState } from "../store/scene";
 
 function ProgressReporter({ onProgress }) {
@@ -40,7 +42,6 @@ export default function Stage({
   onReady,
   onProgress,
   onContextLost,
-  wireframe = false,
 }) {
   const [dpr, setDpr] = useState(dprRange[1]);
   const [shadowsEnabled, setShadowsEnabled] = useState(allowShadows);
@@ -61,7 +62,7 @@ export default function Stage({
 
     const onScroll = () => {
       const heroR = document.getElementById("hero")?.getBoundingClientRect();
-      const assembleR = document.getElementById("assemble")?.getBoundingClientRect();
+      const assembleR = document.getElementById("about")?.getBoundingClientRect();
       const stackR = document.getElementById("stack")?.getBoundingClientRect();
       const contactR = document.getElementById("contact")?.getBoundingClientRect();
 
@@ -102,8 +103,22 @@ export default function Stage({
       : undefined;
 
   const isRendering = tabVisible && activeScene !== "none";
+  const activeStackAccent =
+    stackLayers.find((l) => l.id === activeStackLayerId)?.accent || "#3B82F6";
+
   const rimColor =
-    activeScene === "stack" ? "#2436E8" : activeScene === "contact" ? "#3DDC84" : "#4A5BFF";
+    activeScene === "stack"
+      ? activeStackAccent
+      : activeScene === "contact"
+        ? "#3DDC84"
+        : "#00E5FF";
+
+  const accentColor =
+    activeScene === "stack"
+      ? "#A855F7"
+      : activeScene === "contact"
+        ? "#3B82F6"
+        : "#4A5BFF";
 
   return (
     <div
@@ -145,8 +160,18 @@ export default function Stage({
         <FpsSampler />
         <Lights
           rimColor={rimColor}
-          showShadows={shadowsEnabled && (activeScene === "hero" || activeScene === "assemble")}
-          shadowY={-1.55}
+          accentColor={accentColor}
+          showShadows={
+            shadowsEnabled &&
+            (activeScene === "hero" || activeScene === "assemble")
+          }
+          shadowY={-1.58}
+        />
+
+        <StudioAtmosphere
+          color={accentColor}
+          accent={rimColor}
+          scene={activeScene}
         />
 
         {(activeScene === "hero" || activeScene === "assemble") && (
@@ -155,7 +180,6 @@ export default function Stage({
             onSelectLayer={onSelectLayer}
             onLayerTap={onLayerTap}
             onProgress={onProgress}
-            wireframe={wireframe}
           />
         )}
 
@@ -163,13 +187,10 @@ export default function Stage({
           <StackPhone
             activeLayerId={activeStackLayerId}
             onSelectLayer={onSelectStackLayer}
-            wireframe={wireframe}
           />
         )}
 
-        {activeScene === "contact" && (
-          <ContactPhone wireframe={wireframe} />
-        )}
+        {activeScene === "contact" && <ContactPhone />}
       </Canvas>
     </div>
   );
